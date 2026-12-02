@@ -328,7 +328,7 @@
   /* ---------- 挑战杯 ---------- */
   .cup-entry{
     display:block;width:100%;text-align:left;position:relative;overflow:hidden;
-    margin:16px 0 2px;padding:15px 16px 14px;
+    margin:12px 0 20px;padding:15px 16px 14px;
     border:1px solid #E9D3C6;border-radius:var(--r-lg);
     background:linear-gradient(180deg,#FFFAF5,#FDF2EA);
     box-shadow:0 14px 30px -22px rgba(178,58,46,.55);
@@ -344,6 +344,7 @@
   .ce-alert.quiet{color:#8A6A62;background:#fff;border:1px solid #E3CEC3;font-weight:500}
   .ce-time{display:block;font-family:var(--serif);font-size:21px;line-height:1.35;letter-spacing:.01em}
   .ce-desc{display:block;font-size:12.5px;color:#7E6259;line-height:1.6;margin-top:3px}
+  .ce-desc s{color:#A0857C;text-decoration-thickness:1px}
   .ce-arrow{position:absolute;right:14px;bottom:14px;color:#B08B7D}
   .ce-arrow svg{width:16px;height:16px}
 
@@ -714,6 +715,16 @@
   <main>
     <!-- ========== 1. 首页 ========== -->
     <section class="view active" id="v-home" aria-labelledby="homeTitle">
+      <button class="cup-entry" data-act="go-cup">
+        <span class="ce-top">
+          <span class="ce-tag">挑战杯材料</span>
+          <span class="ce-alert" id="cupAlert">时间已变更</span>
+        </span>
+        <span class="ce-time" id="cupTime">周六 16:00 · 09A501</span>
+        <span class="ce-desc" id="cupDesc"><s>原定 12/1、12/2（周二、周三）</s></span>
+        <span class="ce-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+
       <div class="hero">
         <span class="eyebrow"><i class="pulse"></i>评优材料 · 本周五 17:00 截止</span>
         <h1 id="homeTitle">先弄清<em>楚</em>，<br>再出门。</h1>
@@ -757,17 +768,6 @@
       </button>
 
       <div class="note-card" id="homeNote"></div>
-
-      <p class="section-label" style="margin-top:22px">另一件也要交</p>
-      <button class="cup-entry" data-act="go-cup">
-        <span class="ce-top">
-          <span class="ce-tag">挑战杯材料</span>
-          <span class="ce-alert" id="cupAlert">时间已变更</span>
-        </span>
-        <span class="ce-time" id="cupTime">周六 16:00 · 09A501</span>
-        <span class="ce-desc" id="cupDesc">改到周六、周日两天收 · 纸质 4 份 + 电子 1 个文件夹</span>
-        <span class="ce-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
-      </button>
 
       <footer class="disclaimer">
         演示数据 · 不含真实个人信息 · 记录只存本机浏览器
@@ -1225,9 +1225,9 @@
       cupAlert.textContent = cupDone ? "已交" : "时间已变更";
       cupAlert.className = "ce-alert" + (cupDone ? " quiet" : "");
       $("#cupTime").textContent = cupDone ? "已交给院团委" : "周六 16:00 · 09A501";
-      $("#cupDesc").textContent = cupDone
+      $("#cupDesc").innerHTML = cupDone
         ? "纸质 4 份、电子 2 个文件都交了。原件留一份在 U 盘里。"
-        : "改到周六、周日两天收 · 纸质 4 份 + 电子 1 个文件夹";
+        : "<s>原定 12/1、12/2（周二、周三）</s>";
     }
   }
 
