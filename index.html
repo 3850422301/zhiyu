@@ -325,6 +325,147 @@
   }
   .hint-line.ok{background:#F2F7F2;border-color:#D9E6DA;color:#3C6B4E}
 
+  /* ---------- 挑战杯 ---------- */
+  .cup-entry{
+    display:block;width:100%;text-align:left;position:relative;overflow:hidden;
+    margin:16px 0 2px;padding:15px 16px 14px;
+    border:1px solid #E9D3C6;border-radius:var(--r-lg);
+    background:linear-gradient(180deg,#FFFAF5,#FDF2EA);
+    box-shadow:0 14px 30px -22px rgba(178,58,46,.55);
+  }
+  .cup-entry::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);opacity:.85}
+  .cup-entry:active{transform:scale(.994)}
+  .ce-top{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+  .ce-tag{font-family:var(--serif);font-size:16px;letter-spacing:.05em}
+  .ce-alert{
+    font-size:10.5px;font-weight:600;letter-spacing:.02em;color:#fff;background:var(--red);
+    padding:1px 8px;border-radius:99px;
+  }
+  .ce-alert.quiet{color:#8A6A62;background:#fff;border:1px solid #E3CEC3;font-weight:500}
+  .ce-time{display:block;font-family:var(--serif);font-size:21px;line-height:1.35;letter-spacing:.01em}
+  .ce-desc{display:block;font-size:12.5px;color:#7E6259;line-height:1.6;margin-top:3px}
+  .ce-arrow{position:absolute;right:14px;bottom:14px;color:#B08B7D}
+  .ce-arrow svg{width:16px;height:16px}
+
+  .chg-card{
+    border:1px solid #E9C9BF;background:var(--red-soft);border-radius:var(--r-md);
+    padding:12px 13px 11px;
+  }
+  .chg-h{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--red);margin-bottom:8px}
+  .chg-h i{width:6px;height:6px;border-radius:50%;background:var(--red);flex:none}
+  .chg-row{display:flex;gap:8px;font-size:13px;line-height:1.55;margin-top:5px}
+  .chg-k{flex:0 0 30px;color:#A85A4E;font-size:12px;padding-top:1px}
+  .chg-old{color:#A88C85;text-decoration:line-through;text-decoration-thickness:1px}
+  .chg-new{font-weight:600;color:#7E2A20}
+  .chg-src{
+    margin-top:9px;padding-top:8px;border-top:1px dashed #E4C2B8;
+    font-size:11px;color:#97736A;line-height:1.6;
+  }
+
+  .win-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .win-row:last-child{border-bottom:0;padding-bottom:2px}
+  .win-row:first-child{padding-top:2px}
+  .win-d{font-weight:600;font-size:14px}
+  .win-d small{display:block;font-weight:400;font-size:11.5px;color:var(--ink-3);margin-top:1px}
+  .win-t{font-family:var(--serif);font-size:17px;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+
+  .place-card{display:flex;gap:13px;align-items:flex-start;padding:15px 16px}
+  .place-badge{
+    flex:0 0 auto;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+    background:var(--teal-soft);color:var(--teal-deep);font-family:var(--serif);font-size:15px;line-height:1.1;text-align:center;
+  }
+  .place-body{flex:1;min-width:0}
+  .place-t{font-size:18px;font-family:var(--serif);letter-spacing:.03em;line-height:1.2}
+  .place-s{font-size:12px;color:var(--ink-3);margin-top:3px}
+  .place-n{font-size:12px;color:#8A6A62;line-height:1.6;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+  .place-n b{color:#7E2A20}
+
+  .cup-counts{display:flex;gap:8px;padding:13px 12px}
+  .cc{flex:1;text-align:center;padding:6px 4px;border-radius:10px;background:#FCFAF4;border:1px solid #EFE6D4}
+  .cc b{display:block;font-family:var(--serif);font-size:21px;line-height:1.2}
+  .cc span{font-size:11px;color:var(--ink-3)}
+
+  /* 核对页 */
+  .cup-progress{
+    display:flex;align-items:center;gap:8px;margin:0 2px 12px;
+    font-size:12px;color:var(--ink-2);
+  }
+  .cup-progress b{font-variant-numeric:tabular-nums}
+  .cup-progress .dot{width:4px;height:4px;border-radius:50%;background:var(--line);flex:none}
+  .cup-progress .ok{color:var(--teal);font-weight:600}
+  .cup-progress .bad{color:var(--red);font-weight:600}
+
+  .step-row{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .step-row:last-child{border-bottom:0;padding-bottom:4px}
+  .step-row:first-child{padding-top:4px}
+  .step-body{flex:1;min-width:0}
+  .step-name{font-size:14px;line-height:1.4}
+  .step-name em{font-style:normal;font-family:var(--serif);font-size:15px;margin-left:2px}
+  .step-tip{font-size:11.5px;color:var(--ink-3);line-height:1.55;margin-top:2px}
+  .stepper{display:flex;align-items:center;gap:1px;background:var(--paper-2);border-radius:10px;padding:2px;flex:0 0 auto;margin-top:1px}
+  .stepper button{
+    width:28px;height:28px;border-radius:8px;background:#fff;color:var(--teal-deep);
+    display:grid;place-items:center;box-shadow:0 1px 2px rgba(23,36,43,.1);
+    font-size:15px;line-height:1;transition:transform .12s ease;
+  }
+  .stepper button:active{transform:scale(.9)}
+  .stepper button[disabled]{opacity:.35;box-shadow:none;background:transparent}
+  .stepper b{min-width:32px;text-align:center;font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+  .stepper b.done{color:var(--teal);font-weight:700}
+  .stepper b.no{color:var(--red)}
+
+  .toggle-row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .toggle-row:last-of-type{border-bottom:0}
+  .tbox{
+    flex:0 0 auto;width:22px;height:22px;border-radius:7px;border:1.5px solid #CDC1AC;background:#fff;
+    display:grid;place-items:center;color:#fff;transition:background .15s ease,border-color .15s ease;
+  }
+  .tbox svg{width:13px;height:13px;opacity:0}
+  .toggle-row.on .tbox{background:var(--teal);border-color:var(--teal)}
+  .toggle-row.on .tbox svg{opacity:1}
+  .toggle-row .tb{flex:1;min-width:0}
+  .toggle-row .tb b{font-size:13.5px;font-weight:500;display:block;line-height:1.4}
+  .toggle-row .tb small{font-size:11.5px;color:var(--ink-3)}
+
+  .folder-box{padding:12px 0 4px;border-top:1px dashed var(--line);margin-top:2px}
+  .folder-lab{font-size:12.5px;color:var(--ink-2);margin-bottom:7px;line-height:1.5}
+  .folder-lab b{font-family:var(--serif)}
+  .folder-input{
+    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;
+    background:#fff;font-size:14px;font-family:inherit;color:var(--ink);
+  }
+  .folder-input::placeholder{color:#B3A997}
+  .folder-input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,111,99,.12)}
+  .folder-msg{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;line-height:1.55;margin-top:6px}
+  .folder-msg.no{color:var(--red)}
+  .folder-msg.ok{color:var(--teal)}
+  .folder-msg i{font-style:normal;flex:none}
+
+  /* 出门前 60 秒 */
+  .quiz-row{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .quiz-row:last-child{border-bottom:0;padding-bottom:4px}
+  .quiz-row .qbox{
+    flex:0 0 auto;width:21px;height:21px;margin-top:1px;border-radius:6px;border:1.5px solid #CDC1AC;background:#fff;
+    display:grid;place-items:center;color:#fff;
+  }
+  .quiz-row .qbox svg{width:12px;height:12px;opacity:0}
+  .quiz-row.on .qbox{background:var(--teal);border-color:var(--teal)}
+  .quiz-row.on .qbox svg{opacity:1}
+  .quiz-row .qb{flex:1;min-width:0}
+  .quiz-row .qb b{display:block;font-size:13.5px;font-weight:500;line-height:1.45}
+  .quiz-row .qb small{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.55;margin-top:2px}
+
+  .exit-card{
+    margin-top:14px;padding:15px 16px;border-radius:var(--r-md);
+    border:1px solid #CFE1DA;background:linear-gradient(180deg,#F1F8F4,#E8F3EE);
+  }
+  .exit-h{display:flex;align-items:center;gap:7px;font-family:var(--serif);font-size:15px;color:#1B5D52;margin-bottom:9px}
+  .exit-h svg{width:15px;height:15px}
+  .exit-row{display:flex;gap:9px;padding:5px 0;font-size:13px;line-height:1.55}
+  .exit-row b{flex:0 0 62px;font-weight:600;color:#1B5D52;font-size:12px;padding-top:1px}
+  .exit-row span{flex:1;min-width:0;color:#2C4A44}
+  .exit-foot{margin-top:9px;padding-top:9px;border-top:1px dashed #C9DED4;font-size:11.5px;color:#4E7C71;line-height:1.6}
+
   /* ---------- teacher ---------- */
   .teacher-card{padding:0;overflow:hidden}
   .teacher-top{
@@ -613,6 +754,17 @@
 
       <div class="note-card" id="homeNote"></div>
 
+      <p class="section-label" style="margin-top:22px">另一件也要交</p>
+      <button class="cup-entry" data-act="go-cup">
+        <span class="ce-top">
+          <span class="ce-tag">挑战杯材料</span>
+          <span class="ce-alert" id="cupAlert">时间已变更</span>
+        </span>
+        <span class="ce-time" id="cupTime">周六 16:00 · 09A501</span>
+        <span class="ce-desc" id="cupDesc">改到周六、周日两天收 · 纸质 4 份 + 电子 1 个文件夹</span>
+        <span class="ce-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+
       <footer class="disclaimer">
         演示数据 · 不含真实个人信息 · 记录只存本机浏览器
       </footer>
@@ -697,6 +849,51 @@
       </div>
       <div id="arriveBody"></div>
     </section>
+
+    <!-- ========== 6. 挑战杯 · 总览 ========== -->
+    <section class="view" id="v-cup" aria-labelledby="cupTitle">
+      <div class="page-head">
+        <p class="kicker">挑战杯 · 材料收取</p>
+        <h2 id="cupTitle">周六 16:00，去 09A501</h2>
+        <p>院团委的通知改过一次时间。这页是改后的版本，以这里为准。</p>
+      </div>
+      <div id="cupBrief"></div>
+      <div class="sticky-cta">
+        <button class="btn btn-primary" data-act="go-cup-check">开始核对材料</button>
+        <p class="hint">一共 6 件东西：纸质 4 份、电子 2 个文件、1 个文件夹。</p>
+      </div>
+    </section>
+
+    <!-- ========== 7. 挑战杯 · 核对 ========== -->
+    <section class="view" id="v-cup-check" aria-labelledby="cupCheckTitle">
+      <div class="page-head">
+        <p class="kicker">挑战杯 · 逐件核对</p>
+        <h2 id="cupCheckTitle">把 6 件东西点一遍</h2>
+        <p>纸质按份数点，电子按份数勾。少一份也会被退回来重排。</p>
+      </div>
+      <div id="cupCheckBody"></div>
+      <div class="sticky-cta" id="cupCheckCta"></div>
+    </section>
+
+    <!-- ========== 8. 挑战杯 · 出门前 60 秒 ========== -->
+    <section class="view" id="v-cup-go" aria-labelledby="cupGoTitle">
+      <div class="page-head">
+        <p class="kicker">挑战杯 · 出门前 60 秒</p>
+        <h2 id="cupGoTitle">现在可以出门了吗</h2>
+        <p>三项都点掉，下面会出现一张出门卡——到 09A501 门口照着念就行。</p>
+      </div>
+      <div id="cupGoBody"></div>
+    </section>
+
+    <!-- ========== 9. 挑战杯 · 到现场 ========== -->
+    <section class="view" id="v-cup-arrive" aria-labelledby="cupArriveTitle">
+      <div class="page-head">
+        <p class="kicker">挑战杯 · 到现场</p>
+        <h2 id="cupArriveTitle">09 号楼 · A 区 · 501</h2>
+        <p>16:00 开始收，门口有人登记。找不到就按下面这条走。</p>
+      </div>
+      <div id="cupArriveBody"></div>
+    </section>
   </main>
 </div>
 
@@ -714,6 +911,22 @@
     <p class="tip">下次评优可复用这份清单，缺哪项直接看红格。<br>本次记录已存本机，可导出。</p>
     <button class="btn btn-primary" data-act="export-md">导出本次记录</button>
     <button class="btn btn-quiet" style="width:100%;margin-top:6px" data-act="close-success">回到首页</button>
+  </div>
+</div>
+
+<!-- 挑战杯核销 -->
+<div class="overlay" id="cupOverlay" role="dialog" aria-modal="true" aria-labelledby="cupOkTitle">
+  <div class="sheet success">
+    <div class="big-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+    <h3 id="cupOkTitle">材料已交 · 09A501</h3>
+    <p class="under">纸质 4 份、电子 2 个文件，一份没落。</p>
+    <div class="stats">
+      <div><b>4</b><span>份 · 纸质</span></div>
+      <div><b>1</b><span>趟 · 跑动</span></div>
+      <div><b>0</b><span>次 · 被退</span></div>
+    </div>
+    <p class="tip">U 盘里的原件留一份，评审要补交时不用再拷。<br>本次记录已存本机。</p>
+    <button class="btn btn-primary" data-act="cup-close">回到首页</button>
   </div>
 </div>
 
@@ -786,6 +999,14 @@
       slot:null,          // 选中的时段 key
       booked:false,
       submitted:false,
+      cup:{               // 挑战杯这一件
+        paper:{ pa:0, pr:0 },
+        files:{ ea:false, er:false },
+        u:false,          // 已拷进 U 盘
+        folder:"",
+        quiz:{},
+        submitted:false
+      },
       createdAt:Date.now()
     };
   }
@@ -800,6 +1021,14 @@
       var s = fresh();
       for(var k in s){ if(Object.prototype.hasOwnProperty.call(o,k)) s[k] = o[k]; }
       if(!s.have || typeof s.have !== "object") s.have = {};
+      if(!s.cup || typeof s.cup !== "object") s.cup = fresh().cup;
+      var c = s.cup;
+      if(!c.paper || typeof c.paper !== "object") c.paper = { pa:0, pr:0 };
+      if(!c.files || typeof c.files !== "object") c.files = { ea:false, er:false };
+      if(!c.quiz || typeof c.quiz !== "object") c.quiz = {};
+      if(typeof c.folder !== "string") c.folder = "";
+      c.u = !!c.u;
+      c.submitted = !!c.submitted;
       return s;
     }catch(e){ return fresh(); }
   }
@@ -817,6 +1046,34 @@
     { key:"thu-1600", label:"周四 16:00 – 16:30", meta:"已约满", ok:false },
     { key:"mon-1430", label:"周一 14:30 – 15:00", meta:"已过", ok:false }
   ];
+
+  /* ---------------- 挑战杯 ---------------- */
+  var CUP = {
+    change:{
+      from:"12 月 1 日、2 日（周二、周三）",
+      to:"12 月 5 日、6 日（周六、周日）16:00 – 18:00",
+      src:"采集于 12-02 09:15 · 来源：院团委通知群 · 采集人 陈××",
+      note:"通知原话是「推迟到本周末」，只改时间，地点和份数都没变。"
+    },
+    windows:[
+      { key:"sat", day:"周六 12/05", time:"16:00 – 18:00", meta:"第一天 · 建议 15:50 到" },
+      { key:"sun", day:"周日 12/06", time:"16:00 – 18:00", meta:"第二天 · 排队短一点" }
+    ],
+    place:{
+      code:"09A501",
+      lines:"09 号楼 · A 区 · 5 楼 501",
+      note:"<b>不是 B 区。</b>09 号楼在图书馆东侧那栋灰楼，一楼门厅挂着「第九教学楼」的牌子。"
+    },
+    paper:[
+      { id:"pa", name:"匿名版申报书及作品", need:3, tip:"一式 3 份 · 封面、正文都不能出现姓名和学院" },
+      { id:"pr", name:"实名版申报书及作品", need:1, tip:"一式 1 份 · 写全姓名、学院、学号" }
+    ],
+    files:[
+      { id:"ea", name:"匿名版电子文件", tip:"内容和纸质匿名版一模一样" },
+      { id:"er", name:"实名版电子文件", tip:"内容和纸质实名版一模一样" }
+    ],
+    folderExample:"科技发明制作-校园二手书平台"
+  };
 
   /* ---------------- 工具 ---------------- */
   var $ = function(sel, root){ return (root||document).querySelector(sel); };
@@ -844,8 +1101,48 @@
   // 已预约后，缺的两项视为「现场办理」，可核销
   function allReady(){ return missingIds().length === 0 || S.booked; }
 
+  /* ---- 挑战杯派生值 ---- */
+  var CUP_PAPER_NEED = 4;
+  function cupPaperCount(){ return S.cup.paper.pa + S.cup.paper.pr; }
+  function cupPaperDone(){ return S.cup.paper.pa >= 3 && S.cup.paper.pr >= 1; }
+  function cupFilesCount(){ return (S.cup.files.ea ? 1 : 0) + (S.cup.files.er ? 1 : 0); }
+  function cupFilesDone(){ return S.cup.files.ea && S.cup.files.er; }
+  function cupPaperName(id){
+    var n = "";
+    CUP.paper.forEach(function(p){ if(p.id === id) n = p.name; });
+    return n;
+  }
+  function cupShortfalls(){
+    var out = [];
+    if(!cupPaperDone()) out.push("纸质 " + (CUP_PAPER_NEED - cupPaperCount()) + " 份");
+    if(!cupFilesDone()) out.push("电子 " + (2 - cupFilesCount()) + " 个");
+    if(!S.cup.u) out.push("U 盘");
+    if(!folderCheck(S.cup.folder).ok) out.push("文件夹名");
+    return out;
+  }
+  function folderCheck(v){
+    var s = String(v == null ? "" : v).trim();
+    if(!s) return { ok:false, msg:"还没填。用「项目类别-项目名称」，例如 " + CUP.folderExample };
+    if(/[－—–]/.test(s)) return { ok:false, msg:"里面是全角横线，改成英文键盘上的半角 - " };
+    if(/\s/.test(s)) return { ok:false, msg:"名字里有空格，把空格去掉" };
+    var n = s.split("-").length - 1;
+    if(n === 0) return { ok:false, msg:"少了中间的连字符：类别在前、名称在后" };
+    if(n > 1) return { ok:false, msg:"连字符只留一个，别把类别也拆开" };
+    var p = s.split("-");
+    if(!p[0].trim() || !p[1].trim()) return { ok:false, msg:"连字符两边都要有字" };
+    return { ok:true, msg:"命名没问题，别再在 U 盘里改名" };
+  }
+  var CUP_QUIZ = [
+    { key:"paper",  t:"纸质 4 份在包里",          s:"匿名 3 份 + 实名 1 份，文件袋装好" },
+    { key:"anon",   t:"匿名版里没有姓名 / 学院",  s:"封面、正文、页脚、文件名都看一遍" },
+    { key:"idcard", t:"学生证带了",               s:"门卫登记要刷，没带得跑回宿舍" }
+  ];
+  function cupQuizDone(){ return CUP_QUIZ.filter(function(q){ return S.cup.quiz[q.key]; }).length; }
+  function cupExitReady(){ return cupQuizDone() === CUP_QUIZ.length && cupShortfalls().length === 0; }
+
   /* ---------------- 路由 ---------------- */
   var ORDER = ["home","materials","teacher","confirm","arrive"];
+  var CUP_ORDER = ["cup","cup-check","cup-go","cup-arrive"];
   var current = "home";
   var stack = [];
 
@@ -857,7 +1154,11 @@
     var el = $("#v-" + name);
     if(el) el.classList.add("active");
     $("#back").classList.toggle("show", name !== "home");
-    $("#stepChip").textContent = "第 " + (ORDER.indexOf(name) + 1) + " / 5 步";
+    if(name.indexOf("cup") === 0){
+      $("#stepChip").textContent = "挑战杯 · " + (CUP_ORDER.indexOf(name) + 1) + " / 4";
+    } else {
+      $("#stepChip").textContent = "第 " + ((ORDER.indexOf(name) + 1) || 1) + " / 5 步";
+    }
     window.scrollTo({ top:0, behavior:"instant" in document.body.style ? "auto" : "auto" });
     renderAll();
   }
@@ -909,6 +1210,18 @@
       note = "9 项齐了。现在的风险只剩<b>走错楼层</b>——用「带我过去」看一眼路线。";
     }
     $("#homeNote").innerHTML = note;
+
+    // 挑战杯卡片
+    var cupAlert = $("#cupAlert");
+    if(cupAlert){
+      var cupDone = S.cup.submitted;
+      cupAlert.textContent = cupDone ? "已交" : "时间已变更";
+      cupAlert.className = "ce-alert" + (cupDone ? " quiet" : "");
+      $("#cupTime").textContent = cupDone ? "已交给院团委" : "周六 16:00 · 09A501";
+      $("#cupDesc").textContent = cupDone
+        ? "纸质 4 份、电子 2 个文件都交了。原件留一份在 U 盘里。"
+        : "改到周六、周日两天收 · 纸质 4 份 + 电子 1 个文件夹";
+    }
   }
 
   /* ---------------- 渲染：材料 ---------------- */
@@ -1165,6 +1478,205 @@
       '</div>';
   }
 
+  /* ---------------- 渲染：挑战杯 ---------------- */
+  function renderCup(){
+    var wins = CUP.windows.map(function(w){
+      return '<div class="win-row">' +
+        '<div class="win-d">' + w.day + '<small>' + w.meta + '</small></div>' +
+        '<div class="win-t">' + w.time + '</div>' +
+      '</div>';
+    }).join("");
+
+    $("#cupBrief").innerHTML =
+      '<div class="chg-card">' +
+        '<div class="chg-h"><i></i>时间已变更</div>' +
+        '<div class="chg-row"><div class="chg-k">原</div><div class="chg-old">' + CUP.change.from + '</div></div>' +
+        '<div class="chg-row"><div class="chg-k">现</div><div class="chg-new">' + CUP.change.to + '</div></div>' +
+        '<div class="chg-src">' + CUP.change.src + '<br>' + CUP.change.note + '</div>' +
+      '</div>' +
+
+      '<div class="card" style="margin-top:12px;padding:6px 16px 4px">' +
+        wins +
+        '<p style="font-size:11.5px;color:var(--ink-3);line-height:1.6;margin:8px 0 10px">两天内容一样，去一天就够。17:30 以后排队明显变长。</p>' +
+      '</div>' +
+
+      '<div class="card place-card" style="margin-top:12px">' +
+        '<div class="place-badge">09<br>A501</div>' +
+        '<div class="place-body">' +
+          '<div class="place-t">' + CUP.place.lines + '</div>' +
+          '<div class="place-s">院团委 · 挑战杯材料收取</div>' +
+          '<div class="place-n">' + CUP.place.note + '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card" style="margin-top:12px">' +
+        '<div class="cup-counts">' +
+          '<div class="cc"><b>4</b><span>份 · 纸质</span></div>' +
+          '<div class="cc"><b>2</b><span>个 · 电子</span></div>' +
+          '<div class="cc"><b>1</b><span>个 · 文件夹</span></div>' +
+        '</div>' +
+        '<div style="padding:0 16px 15px;font-size:11.5px;color:var(--ink-3);line-height:1.7">' +
+          '电子两份放同一个文件夹，名字是「项目类别-项目名称」，例如 <b style="font-weight:600;color:var(--ink-2)">' + CUP.folderExample + '</b>。' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="hint-line" style="margin:12px 0 0">' +
+        '<b style="flex:none">!</b><span>最容易错的两处：<b>匿名版</b>里不能出现姓名、学院、指导老师；<b>实名版</b>要写全。递的时候分两摞说清楚，别混着递。</span>' +
+      '</div>';
+  }
+
+  function renderCupCheck(){
+    var rows = CUP.paper.map(function(p){
+      var v = S.cup.paper[p.id] || 0;
+      var done = v >= p.need;
+      return '<div class="step-row">' +
+        '<div class="step-body">' +
+          '<div class="step-name">' + p.name + '</div>' +
+          '<div class="step-tip">' + p.tip + '</div>' +
+        '</div>' +
+        '<div class="stepper">' +
+          '<button data-act="cup-minus" data-id="' + p.id + '" aria-label="' + p.name + ' 减一份"' + (v <= 0 ? ' disabled' : '') + '>−</button>' +
+          '<b class="' + (done ? "done" : "no") + '">' + v + '/' + p.need + '</b>' +
+          '<button data-act="cup-plus" data-id="' + p.id + '" aria-label="' + p.name + ' 加一份"' + (v >= p.need ? ' disabled' : '') + '>+</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    var frows = CUP.files.map(function(f){
+      var on = !!S.cup.files[f.id];
+      return '<button class="toggle-row ' + (on ? "on" : "") + '" data-act="cup-file" data-id="' + f.id + '">' +
+        '<span class="tbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>' +
+        '<span class="tb"><b>' + f.name + '</b><small>' + f.tip + '</small></span>' +
+      '</button>';
+    }).join("");
+
+    var fc = folderCheck(S.cup.folder);
+
+    $("#cupCheckBody").innerHTML =
+      '<div class="cup-progress" id="cupProgress"></div>' +
+      '<div class="card" style="padding:4px 16px 8px">' +
+        '<div class="mat-head" style="padding:10px 0 2px"><div class="big" style="font-size:14px;font-family:var(--serif)">纸质 · 共 4 份</div><div class="legend">按份数点</div></div>' +
+        rows +
+      '</div>' +
+      '<div class="card" style="margin-top:12px;padding:4px 16px 6px">' +
+        '<div class="mat-head" style="padding:10px 0 0"><div class="big" style="font-size:14px;font-family:var(--serif)">电子 · 共 2 个</div><div class="legend">放同一个文件夹</div></div>' +
+        frows +
+        '<div class="folder-box">' +
+          '<div class="folder-lab">文件夹名：<b>项目类别-项目名称</b>（半角连字符，中间别留空格）</div>' +
+          '<input class="folder-input" id="folderInput" type="text" value="' + esc(S.cup.folder) + '" placeholder="' + esc(CUP.folderExample) + '" autocomplete="off" spellcheck="false" aria-label="文件夹名">' +
+          '<div class="folder-msg ' + (fc.ok ? "ok" : "no") + '">' +
+            '<i>' + (fc.ok ? "✓" : "!") + '</i><span>' + esc(fc.msg) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<button class="toggle-row ' + (S.cup.u ? "on" : "") + '" data-act="cup-usb" style="border-top:1px dashed var(--line)">' +
+          '<span class="tbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>' +
+          '<span class="tb"><b>已经拷进 U 盘</b><small>U 盘放包里，别夹在材料里</small></span>' +
+        '</button>' +
+      '</div>' +
+      '<div class="hint-line" style="margin:12px 0 0">' +
+        '<b style="flex:none">!</b><span>文件名也照文件夹名起：<b>' + esc(CUP.folderExample) + '-匿名版</b> / <b>-实名版</b>，评审一眼能对上。</span>' +
+      '</div>';
+
+    updateCupProgress();
+
+    var sf = cupShortfalls();
+    $("#cupCheckCta").innerHTML =
+      '<button class="btn btn-primary" data-act="go-cup-go">下一步：出门前 60 秒</button>' +
+      '<p class="hint">' + (sf.length ? "还差：" + esc(sf.join("、")) + "。下一屏会再问你一遍。" : "数量都对上了，下一屏再确认 3 件事。") + '</p>';
+  }
+
+  function updateCupProgress(){
+    var box = $("#cupProgress");
+    if(!box) return;
+    function cls(ok){ return ok ? "ok" : "bad"; }
+    var fc = folderCheck(S.cup.folder);
+    box.innerHTML =
+      '<span>纸质 <b class="' + cls(cupPaperDone()) + '">' + cupPaperCount() + '/4</b></span><span class="dot"></span>' +
+      '<span>电子 <b class="' + cls(cupFilesDone()) + '">' + cupFilesCount() + '/2</b></span><span class="dot"></span>' +
+      '<span>U 盘 <b class="' + cls(S.cup.u) + '">' + (S.cup.u ? "已拷" : "未拷") + '</b></span><span class="dot"></span>' +
+      '<span>命名 <b class="' + cls(fc.ok) + '">' + (fc.ok ? "OK" : "待改") + '</b></span>';
+  }
+
+  function renderCupGo(){
+    var qi = CUP_QUIZ.map(function(q){
+      var on = !!S.cup.quiz[q.key];
+      return '<button class="quiz-row ' + (on ? "on" : "") + '" data-act="cup-quiz" data-key="' + q.key + '">' +
+        '<span class="qbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>' +
+        '<span class="qb"><b>' + q.t + '</b><small>' + q.s + '</small></span>' +
+      '</button>';
+    }).join("");
+
+    $("#cupGoBody").innerHTML =
+      '<div class="card" id="cupQuizBox" style="padding:4px 16px 8px">' + qi + '</div>' +
+      '<div id="cupGoTail"></div>';
+    renderCupGoTail();
+  }
+
+  function renderCupGoTail(){
+    var sf = cupShortfalls();
+    var ready = cupExitReady();
+    var fname = folderCheck(S.cup.folder).ok ? S.cup.folder.trim() : "项目类别-项目名称";
+
+    $("#cupGoTail").innerHTML =
+      (ready
+        ? '<div class="exit-card">' +
+            '<div class="exit-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>出门卡</div>' +
+            '<div class="exit-row"><b>什么时候</b><span>周六 12/05 16:00 – 18:00（周日 12/06 同一时间也行，去一天就够）</span></div>' +
+            '<div class="exit-row"><b>去哪里</b><span>09 号楼 A 区 5 楼 501 · 图书馆东侧那栋灰楼</span></div>' +
+            '<div class="exit-row"><b>带什么</b><span>纸质 4 份（匿名 3 + 实名 1）、U 盘、学生证</span></div>' +
+            '<div class="exit-row"><b>怎么说</b><span>「挑战杯，' + esc(fname) + '，纸质 4 份、电子在 U 盘里。」</span></div>' +
+            '<div class="exit-foot">到门口把这四句念一遍，工作人员就知道你是哪个项目、该收哪几份。</div>' +
+          '</div>'
+        : '<div class="hint-line" style="margin:14px 0 0">' +
+            '<b style="flex:none">!</b><span>' +
+            (sf.length ? "还差 <b>" + esc(sf.join("、")) + "</b>。" : "四个问题还没全点掉。") +
+            '回去补齐再来，比在门口翻包快。</span>' +
+          '</div>' +
+          '<button class="btn btn-ghost" style="margin-top:12px" data-act="go-cup-check">回去补</button>') +
+      '<div class="sticky-cta">' +
+        '<button class="btn btn-primary" data-act="go-cup-arrive">我到了 09A501</button>' +
+        '<p class="hint">门口登记要报「类别-名称」，先在门口把这句话练一遍。</p>' +
+      '</div>';
+  }
+
+  function renderCupArrive(){
+    var fname = folderCheck(S.cup.folder).ok ? S.cup.folder.trim() : "项目类别-项目名称";
+
+    $("#cupArriveBody").innerHTML =
+      '<div class="booked-banner">' +
+        '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>' +
+        '<div><div class="t">挑战杯 · 材料收取</div><div class="b">周六 12/05 · 16:00 – 18:00</div></div>' +
+        '<div class="right">09 号楼<br>A 区 501</div>' +
+      '</div>' +
+
+      '<div class="card" style="margin-top:14px;overflow:hidden">' +
+        '<div class="route" style="padding-bottom:16px">' +
+          '<ol>' +
+            '<li><span class="dot"></span><div class="r-t">图书馆东侧 · 09 号楼</div><div class="r-d">灰楼，门口挂着「第九教学楼」的牌子。旁边那栋是 09B，别进。</div></li>' +
+            '<li><span class="dot"></span><div class="r-t">A 区门厅 · 电梯上 5 楼</div><div class="r-d">A 区和 B 区不互通，走错了要回一楼重绕。</div></li>' +
+            '<li><span class="dot"></span><div class="r-t">出电梯左转 · 走到头 501</div><div class="r-d">门口两张桌子，桌上贴着「挑战杯材料收取」。</div></li>' +
+          '</ol>' +
+        '</div>' +
+        '<div class="door-plate">桌上贴着：<b>挑战杯材料收取 · 院团委 · 周六周日 16:00–18:00</b><br>两个收纳盒分别标着「匿名版」「实名版」，别放错盒子。</div>' +
+      '</div>' +
+
+      '<div class="card" style="margin-top:14px;padding:16px">' +
+        '<div class="mat-head" style="padding:0 0 8px"><div class="big" style="font-size:14px;font-family:var(--serif)">递材料顺序</div><div class="legend">4 步 · 1 分钟</div></div>' +
+        '<div class="checklist">' +
+          '<div class="chk done"><span class="box"></span><span>先递实名版 1 份，说「实名版」</span></div>' +
+          '<div class="chk done"><span class="box"></span><span>再递匿名版 3 份，说「匿名版 3 份」</span></div>' +
+          '<div class="chk pending"><span class="box"></span><span>拿出 U 盘，打开「' + esc(fname) + '」文件夹</span></div>' +
+          '<div class="chk pending"><span class="box"></span><span>等他们点收完，再拔 U 盘</span></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="sticky-cta">' +
+        '<button class="btn btn-primary" data-act="cup-submit">' + (S.cup.submitted ? "查看本次记录" : "已交给工作人员") + '</button>' +
+        '<p class="hint">' + (S.cup.submitted ? "记录只在这台手机里，随时能看。" : "当面点清再点这个，别提前点。") + '</p>' +
+        (S.cup.submitted ? '' : '<button class="btn btn-quiet" style="width:100%;margin-top:8px" data-act="go-cup-check">回去再看一眼材料</button>') +
+      '</div>';
+  }
+
   /* ---------------- 总渲染 ---------------- */
   function renderAll(){
     if(current === "home") renderHome();
@@ -1172,6 +1684,10 @@
     if(current === "teacher") renderTeacher();
     if(current === "confirm") renderConfirm();
     if(current === "arrive") renderArrive();
+    if(current === "cup") renderCup();
+    if(current === "cup-check") renderCupCheck();
+    if(current === "cup-go") renderCupGo();
+    if(current === "cup-arrive") renderCupArrive();
   }
 
   /* ---------------- 动作 ---------------- */
@@ -1188,6 +1704,60 @@
       case "go-confirm": go("confirm"); break;
       case "go-arrive": go("arrive"); break;
       case "go-home": go("home"); break;
+
+      case "go-cup": go("cup"); break;
+      case "go-cup-check": go("cup-check"); break;
+      case "go-cup-go": go("cup-go"); break;
+      case "go-cup-arrive": go("cup-arrive"); break;
+
+      case "cup-plus":
+      case "cup-minus": {
+        var need = 0;
+        CUP.paper.forEach(function(p){ if(p.id === id) need = p.need; });
+        var cur = S.cup.paper[id] || 0;
+        S.cup.paper[id] = act === "cup-plus" ? Math.min(need, cur + 1) : Math.max(0, cur - 1);
+        save();
+        renderCupCheck();
+        if(act === "cup-plus" && S.cup.paper[id] === need) toast("「" + cupPaperName(id) + "」份数够了");
+        break;
+      }
+
+      case "cup-file":
+        S.cup.files[id] = !S.cup.files[id];
+        save();
+        renderCupCheck();
+        toast(S.cup.files[id] ? "已勾上，记得跟纸质版对一遍内容" : "已取消勾选");
+        break;
+
+      case "cup-usb":
+        S.cup.u = !S.cup.u;
+        save();
+        renderCupCheck();
+        toast(S.cup.u ? "记下了：U 盘在包里" : "U 盘还没拷，回去拷一下再出门");
+        break;
+
+      case "cup-quiz":
+        S.cup.quiz[key] = !S.cup.quiz[key];
+        save();
+        if(el.classList){ el.classList.toggle("on", S.cup.quiz[key]); }
+        renderCupGoTail();
+        break;
+
+      case "cup-submit": {
+        if(S.cup.submitted){ showOverlay("#cupOverlay"); return; }
+        var sf = cupShortfalls();
+        if(sf.length){ toast("还差 " + sf.join("、") + "，先补完再交"); return; }
+        S.cup.submitted = true;
+        save();
+        renderCupArrive();
+        showOverlay("#cupOverlay");
+        break;
+      }
+
+      case "cup-close":
+        hideOverlay("#cupOverlay");
+        go("home");
+        break;
 
       case "demo-list":
         S.analyzed = true;
@@ -1267,6 +1837,20 @@
     }
   });
 
+  // 文件夹名实时校验（不重渲染，避免输入框失焦）
+  document.addEventListener("input", function(e){
+    if(!e.target || e.target.id !== "folderInput") return;
+    S.cup.folder = e.target.value;
+    save();
+    var fc = folderCheck(S.cup.folder);
+    var box = e.target.parentNode.querySelector(".folder-msg");
+    if(box){
+      box.className = "folder-msg " + (fc.ok ? "ok" : "no");
+      box.innerHTML = "<i>" + (fc.ok ? "✓" : "!") + "</i><span>" + esc(fc.msg) + "</span>";
+    }
+    updateCupProgress();
+  });
+
   // 键盘可访问：材料行
   document.addEventListener("keydown", function(e){
     if((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("mat-row")){
@@ -1277,6 +1861,7 @@
       hideOverlay("#successOverlay");
       hideOverlay("#menuOverlay");
       hideOverlay("#clearOverlay");
+      hideOverlay("#cupOverlay");
     }
   });
 
@@ -1297,7 +1882,7 @@
     document.body.style.overflow = "";
   }
 
-  ["#successOverlay","#menuOverlay","#clearOverlay"].forEach(function(sel){
+  ["#successOverlay","#menuOverlay","#clearOverlay","#cupOverlay"].forEach(function(sel){
     var el = $(sel);
     if(!el) return;
     el.addEventListener("click", function(e){
@@ -1316,7 +1901,7 @@
 
   function buildMarkdown(){
     var lines = [];
-    lines.push("# 知屿 · 评优材料清单");
+    lines.push("# 知屿 · 材料清单");
     lines.push("");
     lines.push("> 演示数据，不含真实个人信息。生成于 " + stamp());
     lines.push("");
@@ -1337,6 +1922,14 @@
       lines.push("- 地点：行政楼 3 楼 302 室（李老师，内线 3021）");
       lines.push("- 状态：" + (S.submitted ? "已核销" : "待去"));
     }
+    lines.push("");
+    lines.push("## 挑战杯（另一件）");
+    lines.push("- 时间：周六 12/05 或周日 12/06，16:00 – 18:00（已由周二周三变更）");
+    lines.push("- 地点：09 号楼 A 区 5 楼 501（09A501）");
+    lines.push("- 纸质：" + S.cup.paper.pa + "/3 匿名 + " + S.cup.paper.pr + "/1 实名，共 4 份");
+    lines.push("- 电子：" + cupFilesCount() + "/2 个" + (S.cup.u ? "，已拷 U 盘" : "，还没拷 U 盘"));
+    lines.push("- 文件夹名：" + (S.cup.folder || "未填"));
+    lines.push("- 状态：" + (S.cup.submitted ? "已交给院团委" : "还没交"));
     return lines.join("\n");
   }
 
@@ -1351,24 +1944,31 @@
   }
 
   function exportMd(){
-    if(!S.analyzed && !S.submitted){ toast("还没有清单：先去「查材料」拍一张手册"); return; }
-    download("知屿-评优材料清单.md", buildMarkdown());
+    if(!S.analyzed && !S.submitted && !cupFilesCount() && !S.cup.submitted){ toast("还没有清单：先去「查材料」拍一张手册"); return; }
+    download("知屿-材料清单.md", buildMarkdown());
     hideOverlay("#menuOverlay");
     toast("已导出 Markdown");
   }
 
   function exportCsv(){
-    if(!S.analyzed && !S.submitted){ toast("还没有清单：先去「查材料」拍一张手册"); return; }
+    if(!S.analyzed && !S.submitted && !cupFilesCount() && !S.cup.submitted){ toast("还没有清单：先去「查材料」拍一张手册"); return; }
     var rows = [["序号","材料","状态","备注"]];
     ITEMS.forEach(function(it, i){
       var ok = !!S.have[it.id];
       var note = ok ? "" : (it.note || "未准备");
       rows.push([i + 1, it.name, ok ? "已有" : "缺", note]);
     });
+    rows.push([]);
+    rows.push(["挑战杯", "匿名版申报书及作品", S.cup.paper.pa + " / 3 份", "封面、正文不能出现姓名"]);
+    rows.push(["挑战杯", "实名版申报书及作品", S.cup.paper.pr + " / 1 份", "写全姓名、学院、学号"]);
+    rows.push(["挑战杯", "匿名版电子文件", S.cup.files.ea ? "已备" : "缺", S.cup.folder || "文件夹名未填"]);
+    rows.push(["挑战杯", "实名版电子文件", S.cup.files.er ? "已备" : "缺", S.cup.folder || "文件夹名未填"]);
+    rows.push(["挑战杯", "U 盘", S.cup.u ? "已拷" : "未拷", "和材料一起带"]);
+    rows.push(["挑战杯", "提交", S.cup.submitted ? "已交" : "未交", "09 号楼 A 区 501"]);
     var csv = rows.map(function(r){
       return r.map(function(c){ return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
     }).join("\r\n");
-    download("知屿-评优材料清单.csv", csv, "text/csv;charset=utf-8");
+    download("知屿-材料清单.csv", csv, "text/csv;charset=utf-8");
     hideOverlay("#menuOverlay");
     toast("已导出 CSV，可用 Excel 打开");
   }
