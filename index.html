@@ -351,6 +351,10 @@
     border:1px solid #E9C9BF;background:var(--red-soft);border-radius:var(--r-md);
     padding:12px 13px 11px;
   }
+  .cup-top{margin:8px 0 18px}
+  .cup-top .chg-h{font-size:12px}
+  .cup-top .chg-new{font-size:14.5px;line-height:1.5}
+  .chg-time{display:block;font-family:var(--serif);font-size:19px;letter-spacing:.02em;line-height:1.35;margin-top:1px}
   .chg-h{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--red);margin-bottom:8px}
   .chg-h i{width:6px;height:6px;border-radius:50%;background:var(--red);flex:none}
   .chg-row{display:flex;gap:8px;font-size:13px;line-height:1.55;margin-top:5px}
@@ -852,10 +856,11 @@
 
     <!-- ========== 6. 挑战杯 · 总览 ========== -->
     <section class="view" id="v-cup" aria-labelledby="cupTitle">
+      <div class="cup-top" id="cupChange"></div>
       <div class="page-head">
         <p class="kicker">挑战杯 · 材料收取</p>
         <h2 id="cupTitle">周六 16:00，去 09A501</h2>
-        <p>院团委的通知改过一次时间。这页是改后的版本，以这里为准。</p>
+        <p>以这里为准，通知群里的旧消息可以忽略了。</p>
       </div>
       <div id="cupBrief"></div>
       <div class="sticky-cta">
@@ -1050,8 +1055,10 @@
   /* ---------------- 挑战杯 ---------------- */
   var CUP = {
     change:{
+      tag:"12-02 更新",
       from:"12 月 1 日、2 日（周二、周三）",
-      to:"12 月 5 日、6 日（周六、周日）16:00 – 18:00",
+      to:"12 月 5 日、6 日（周六、周日）",
+      toTime:"16:00 – 18:00",
       src:"采集于 12-02 09:15 · 来源：院团委通知群 · 采集人 陈××",
       note:"通知原话是「推迟到本周末」，只改时间，地点和份数都没变。"
     },
@@ -1487,15 +1494,16 @@
       '</div>';
     }).join("");
 
-    $("#cupBrief").innerHTML =
+    $("#cupChange").innerHTML =
       '<div class="chg-card">' +
-        '<div class="chg-h"><i></i>时间已变更</div>' +
+        '<div class="chg-h"><i></i>时间已变更 · ' + CUP.change.tag + '</div>' +
         '<div class="chg-row"><div class="chg-k">原</div><div class="chg-old">' + CUP.change.from + '</div></div>' +
-        '<div class="chg-row"><div class="chg-k">现</div><div class="chg-new">' + CUP.change.to + '</div></div>' +
+        '<div class="chg-row"><div class="chg-k">现</div><div class="chg-new">' + CUP.change.to + '<span class="chg-time">' + CUP.change.toTime + '</span></div></div>' +
         '<div class="chg-src">' + CUP.change.src + '<br>' + CUP.change.note + '</div>' +
-      '</div>' +
+      '</div>';
 
-      '<div class="card" style="margin-top:12px;padding:6px 16px 4px">' +
+    $("#cupBrief").innerHTML =
+      '<div class="card" style="padding:6px 16px 4px">' +
         wins +
         '<p style="font-size:11.5px;color:var(--ink-3);line-height:1.6;margin:8px 0 10px">两天内容一样，去一天就够。17:30 以后排队明显变长。</p>' +
       '</div>' +
