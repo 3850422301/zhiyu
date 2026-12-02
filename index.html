@@ -300,6 +300,23 @@
   .mat-note::before{content:"↳";opacity:.7}
   .mat-row.ok .mat-note{color:var(--ink-3)}
 
+  .appt-strip{
+    display:flex;align-items:center;gap:9px;
+    margin:2px 8px 10px;padding:10px 12px;border-radius:11px;
+    background:var(--teal-soft);border:1px solid #CFE1DA;
+  }
+  .appt-strip .ap-dot{
+    width:7px;height:7px;border-radius:50%;background:var(--teal);flex:none;
+  }
+  .appt-strip .ap-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .appt-strip .ap-t b{font-size:12.5px;font-weight:600;color:#1B5D52;letter-spacing:.01em}
+  .appt-strip .ap-t i{font-style:normal;font-size:11px;color:#4E7C71}
+  .link-btn{
+    flex:none;background:none;border:0;padding:2px 0;cursor:pointer;
+    font-size:11.5px;color:#1F6F63;text-decoration:underline;text-underline-offset:3px;
+  }
+  .link-btn:active{opacity:.6}
+
   .hint-line{
     display:flex;gap:8px;align-items:flex-start;
     margin:12px 8px 0;padding:11px 12px;border-radius:11px;
@@ -749,15 +766,15 @@
   var KEY = "zhiyu.v1";
 
   var ITEMS = [
-    { id:"form",       name:"评优申请表",       note:"" },
-    { id:"transcript", name:"成绩单复印件",     note:"教务处自助打印机 · 图书馆 1 楼，2 元一份" },
-    { id:"signature",  name:"导师签字页",       note:"302 李老师现场签，需带已填好的申请表" },
-    { id:"statement",  name:"个人陈述（800 字）", note:"" },
-    { id:"award",      name:"获奖证书复印件",   note:"" },
-    { id:"idcard",     name:"学生证复印件",     note:"" },
-    { id:"volunteer",  name:"志愿时长证明",     note:"" },
-    { id:"rank",       name:"学年成绩排名证明", note:"" },
-    { id:"discipline", name:"无违纪证明",       note:"" }
+    { id:"form",       name:"评优申请表",       note:"班级群文件下载，A4 单面打印" },
+    { id:"transcript", name:"成绩单复印件",     note:"图书馆 1 楼自助打印机，2 元一份" },
+    { id:"signature",  name:"导师签字页",       note:"302 李老师现场签，带已填的申请表" },
+    { id:"statement",  name:"个人陈述（800 字）", note:"自己写，800 字左右，本人签名" },
+    { id:"award",      name:"获奖证书复印件",   note:"证书原件复印，按级别排序" },
+    { id:"idcard",     name:"学生证复印件",     note:"含照片页与注册页，同一张 A4" },
+    { id:"volunteer",  name:"志愿时长证明",     note:"志愿汇截图或院系盖章，满 20 小时" },
+    { id:"rank",       name:"学年成绩排名证明", note:"教务系统导出，加盖院系章" },
+    { id:"discipline", name:"无违纪证明",       note:"辅导员开具，可与其他一并办" }
   ];
   var MISSING_DEFAULT = ["transcript", "signature"];
 
@@ -901,6 +918,8 @@
 
     // 未识别：上传区
     if(!S.analyzed){
+      var t0 = $("#matTitle");
+      if(t0) t0.textContent = "先拍一张，看看缺哪几项";
       body.innerHTML =
         '<div class="card upload">' +
           '<div class="upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2a2 2 0 0 0 1.7-.95l.7-1.1A2 2 0 0 1 10.8 3h2.4a2 2 0 0 1 1.7.95l.7 1.1A2 2 0 0 0 17.3 6h1.2A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg></div>' +
@@ -922,15 +941,16 @@
     var miss = missingIds().length;
     var pct = Math.round(haveCount() / ITEMS.length * 100);
 
+    var matTitle = $("#matTitle");
+    if(matTitle){
+      matTitle.textContent = !miss
+        ? "九项都在手上，可以出门了"
+        : (miss === 2 ? "把缺的那两项找出来" : "把缺的 " + miss + " 项找出来");
+    }
+
     var rows = ITEMS.map(function(it, i){
       var ok = !!S.have[it.id];
-      var note = "";
-      if(!ok){
-        note = it.note || "还没准备";
-        if(S.booked) note = "已约 " + slotLabel() + " · 302 现场办理";
-      } else if(it.note && it.id === "signature"){
-        note = "";
-      }
+      var note = ok ? "" : (it.note || "还没准备");
       return '<div class="mat-row ' + (ok ? "ok" : "miss") + '" data-act="toggle-item" data-id="' + it.id + '" role="button" tabindex="0" aria-label="' + esc(it.name) + (ok ? "，已有" : "，缺") + '，点按切换">' +
         '<span class="idx">' + (i + 1) + '</span>' +
         '<span class="nm">' + esc(it.name) + (note ? '<span class="mat-note">' + esc(note) + '</span>' : '') + '</span>' +
@@ -962,14 +982,24 @@
         '</div>' +
         '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
         '<div class="mat-list">' + rows + '</div>' +
+        (S.booked
+          ? '<div class="appt-strip">' +
+              '<span class="ap-dot"></span>' +
+              '<span class="ap-t"><b>' + esc(slotLabel()) + '</b><i>行政楼 3 楼 302 室 · 李老师</i></span>' +
+              '<button class="link-btn" data-act="go-teacher">改时间</button>' +
+            '</div>'
+          : '') +
       '</div>' +
       '<div class="hint-line' + (miss ? '' : ' ok') + '"><span>' + (miss ? "!" : "✓") + '</span><span>' + hintText + '</span></div>';
 
     if(S.submitted){
       cta.innerHTML = '<button class="btn btn-primary" data-act="go-arrive">查看本次记录</button>';
+    } else if(miss && S.booked){
+      cta.innerHTML = '<button class="btn btn-primary" data-act="go-arrive">看路线，到点去 302</button>' +
+        '<p class="hint">缺的 ' + miss + ' 项按上面标的地点补齐，出门前打内线 3021 问一句。</p>';
     } else if(miss){
       cta.innerHTML = '<button class="btn btn-primary" data-act="go-teacher">去约老师，一趟补齐 ' + miss + ' 项</button>' +
-        '<p class="hint">约好之后，缺的两格会变成「已约 · 现场办理」。</p>';
+        '<p class="hint">约好之后，这里会显示具体时间和地点，不用记。</p>';
     } else {
       cta.innerHTML = '<button class="btn btn-primary" data-act="go-arrive">都齐了，看怎么走</button>';
     }
@@ -1294,7 +1324,7 @@
     lines.push("| --- | --- | --- |");
     ITEMS.forEach(function(it){
       var ok = !!S.have[it.id];
-      var note = ok ? "—" : (S.booked ? "已约 " + slotLabel() + " · 302 现场办理" : (it.note || "未准备"));
+      var note = ok ? "—" : (it.note || "未准备");
       lines.push("| " + it.name + " | " + (ok ? "已有" : "缺") + " | " + note + " |");
     });
     lines.push("");
@@ -1332,7 +1362,7 @@
     var rows = [["序号","材料","状态","备注"]];
     ITEMS.forEach(function(it, i){
       var ok = !!S.have[it.id];
-      var note = ok ? "" : (S.booked ? "已约 " + slotLabel() + " · 302 现场办理" : (it.note || "未准备"));
+      var note = ok ? "" : (it.note || "未准备");
       rows.push([i + 1, it.name, ok ? "已有" : "缺", note]);
     });
     var csv = rows.map(function(r){
