@@ -173,8 +173,7 @@
   .it-sum span{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
   .it-sum b{font-size:15px;color:var(--ink)}
   .it-sum .bar{flex:1}
-  .it-caret{color:#B9B2A2;font-size:12px;padding-top:4px;transition:transform .18s}
-  .item.open .it-caret{transform:rotate(180deg)}
+  .it-caret{display:none}
   .it-body{display:none;padding:0 0 14px 28px}
   .item.open .it-body{display:block}
   .it-sec{margin-top:9px}
@@ -951,14 +950,13 @@ function actCard(a, opts){
 function changeCard(a, asDiv){
   var c = a.change;
   var inner =
-    '<div class="chg-name"><b>' + esc(a.name) + '</b></div>' +
+    '<div class="chg-name"><b>' + esc(a.name) + '</b><span>看清单 ›</span></div>' +
     '<div class="chg-h"><i></i>时间已变更 · ' + esc(c.date) + ' 更新</div>' +
     '<div class="chg-row"><div class="chg-k">原</div><div class="chg-old">' + esc(c.from) + '</div></div>' +
     '<div class="chg-row"><div class="chg-k">现</div><div class="chg-new">' + esc(c.to) + '</div></div>' +
     '<div class="chg-src">来源：' + esc(c.src) + '｜' + esc(c.note || "") + '</div>';
   if(asDiv) return '<div class="change-card" style="margin-top:12px">' + inner + '</div>';
-  return '<div class="change-card">' + inner +
-    '<div class="chg-foot"><button class="au-btn" data-act="open-act" data-id="' + a.id + '">看清单</button></div></div>';
+  return '<button class="change-card" style="display:block;width:100%;text-align:left" data-act="open-act" data-id="' + a.id + '">' + inner + '</button>';
 }
 
 function renderHome(){
@@ -1063,7 +1061,6 @@ function renderAct(){
           '<span class="it-name">' + esc(it.name) + (it.must ? '' : '<span class="tiny muted">（选交）</span>') + '</span>' +
           '<span class="it-tags">' + stateChip + '<span class="chip gray">' + esc(it.qty) + '</span></span>' +
         '</span>' +
-        '<span class="it-caret">⌄</span>' +
       '</button>' +
       '<div class="it-body">' +
         '<div class="it-sec"><div class="it-k">要点 · 这项要什么</div><div class="it-v">' + esc(it.point) + '</div></div>' +
