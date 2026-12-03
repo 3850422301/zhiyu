@@ -918,7 +918,7 @@ function pinnedList(list){
    ============================================================ */
 var ORDER = ["home","act","audit","result","slots","confirm","guide","arrive","admin"];
 var current = "home", stack = [];
-var CUR = {actId:null, tab:"board", editAct:null, guideLoc:null, newAct:false};
+var CUR = {actId:null, tab:"acts", editAct:null, guideLoc:null, newAct:false};
 
 var CHIP = {
   home:"展示栏", act:"材料清单", audit:"一键审核", result:"审核结果",
@@ -1534,13 +1534,9 @@ function renderAdmin(){
   if(CUR.tab === "guideEdit"){ h += adminGuideEditor(); $("#v-admin").innerHTML = h; return; }
 
   h += '<div class="tabs">' +
-    '<button class="tab' + (CUR.tab === "board" ? " on" : "") + '" data-act="ad-tab" data-tab="board">时段看板</button>' +
     '<button class="tab' + (CUR.tab === "acts" ? " on" : "") + '" data-act="ad-tab" data-tab="acts">活动内容</button>' +
+    '<button class="tab' + (CUR.tab === "board" ? " on" : "") + '" data-act="ad-tab" data-tab="board">时段看板</button>' +
     '<button class="tab' + (CUR.tab === "guide" ? " on" : "") + '" data-act="ad-tab" data-tab="guide">带路指引</button>' +
-  '</div>' +
-  '<div class="row" style="margin-top:12px;gap:10px;align-items:center">' +
-    '<button class="btn sm" style="width:auto;padding:0 18px;flex:none" data-act="ad-new">＋ 新建活动</button>' +
-    '<span class="tiny muted">版本 12-03 18:40</span>' +
   '</div>';
 
   if(CUR.tab === "board"){
@@ -1561,6 +1557,10 @@ function renderAdmin(){
   }
 
   if(CUR.tab === "acts"){
+    h += '<div class="row" style="margin-top:12px;gap:10px;align-items:center">' +
+      '<button class="btn sm" style="width:auto;padding:0 18px;flex:none" data-act="ad-new">＋ 新建活动</button>' +
+      '<span class="tiny muted">版本 12-03 18:45</span>' +
+    '</div>';
     if(CUR.newAct) h += newActEditor();
     allActs().forEach(function(a){
       var pinned = !!S.pins[a.id];
@@ -2133,7 +2133,7 @@ document.addEventListener("click", function(e){
     case "fb-poster": pickFileFor("__poster__"); break;
     case "fb-build": buildCustom(); break;
 
-    case "menu-admin": hideOverlay("#menuOverlay"); CUR.tab = "board"; stack = []; go("admin", true); break;
+    case "menu-admin": hideOverlay("#menuOverlay"); CUR.tab = "acts"; stack = []; go("admin", true); break;
     case "menu-export-md": exportMd(); break;
     case "menu-export-csv": exportCsv(); break;
 
