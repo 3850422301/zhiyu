@@ -275,6 +275,7 @@
   .map-svg{position:absolute;inset:0;width:100%;height:100%}
   .map-tip{padding:10px 13px 11px;font-size:12.5px;color:var(--ink-2);line-height:1.6;border-top:1px solid var(--line);background:#FBF7EE}
   .map-tip b{color:var(--teal-deep)}
+  .map-pin{color:var(--red);font-size:13px;margin-right:2px}
   .map-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--ink-3)}
   .map-legend span{display:inline-flex;align-items:center;gap:4px}
   .map-legend i{width:8px;height:8px;border-radius:50%;border:2px solid var(--red);display:inline-block}
@@ -705,9 +706,9 @@ var LOCATIONS = {
 /* 步骤骨架：第 1 张是校园总览（自动生成），后 4 张由老师填 */
 var STEP_SLOTS = ["campus", "door", "stairs", "corridor", "room"];
 var STEP_TITLE = {campus:"校园总览", door:"到楼", stairs:"上楼", corridor:"走廊", room:"门牌"};
-var STEP_SUB = {campus:"从校门到楼下", door:"认这个门", stairs:"上到几层", corridor:"往哪转", room:"哪一扇门"};
+var STEP_SUB = {campus:"红圈是目的地", door:"认这个门", stairs:"上到几层", corridor:"往哪转", room:"哪一扇门"};
 var STEP_GUIDE = {
-  campus:"选好楼栋，红圈和走法会自动出现。想改就点「换楼栋」。",
+  campus:"选好楼栋，红圈会自动落到那栋楼上。想改就点「换楼栋」。",
   door:"横版照片，能看清门头招牌或楼号；白天拍，别逆光。",
   stairs:"拍楼梯口或电梯厅，画面里要有楼层指示牌。",
   corridor:"站在楼梯 / 电梯出口，镜头对着走廊，画面里要出现该转弯的那个路口。",
@@ -1327,35 +1328,14 @@ RENDERERS.confirm = renderConfirm;
 function mapSvg(loc){
   var b = buildingById(loc.building);
   if(!b) return "";
-  var gName = nearestGate(b), g = GATES[gName];
   var W = 900, H = 965;
   var bx = b.x / 100 * W, by = b.y / 100 * H;
-  var gx = g.x / 100 * W, gy = g.y / 100 * H;
-  var topOrBottom = (g.y < 20 || g.y > 80);
-  var mx = topOrBottom ? gx : bx;
-  var my = topOrBottom ? by : gy;
-  // 终点箭头停在红圈边缘，别戳进圈里
-  var vx = bx - mx, vy = by - my, vl = Math.sqrt(vx * vx + vy * vy) || 1;
-  var r = Math.sqrt(Math.pow(bx - gx, 2) + Math.pow(by - gy, 2)) < 110 ? 17 : 30;
-  var arrow = r < 25 ? 20 : 28;
-  var ex = bx - vx / vl * (r + 9), ey = by - vy / vl * (r + 9);
-  var pts = gx + "," + gy + " " + mx + "," + my + " " + ex + "," + ey;
+  var r = 32;
   return '<svg class="map-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
-    '<defs>' +
-      '<marker id="rtMid" viewBox="0 0 12 12" refX="6" refY="6" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto">' +
-        '<path d="M3,1 L10,6 L3,11" fill="none" stroke="#B23A2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '</marker>' +
-      '<marker id="rtEnd" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="' + arrow + '" markerHeight="' + arrow + '" orient="auto">' +
-        '<path d="M1,1.2 L11,6 L1,10.8 z" fill="#B23A2E" stroke="#FFFDF8" stroke-width="1.4" stroke-linejoin="round"/>' +
-      '</marker>' +
-    '</defs>' +
-    '<polyline points="' + pts + '" fill="none" stroke="#FFFDF8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>' +
-    '<polyline points="' + pts + '" fill="none" stroke="#B23A2E" stroke-width="7" stroke-dasharray="16 11" ' +
-      'stroke-linecap="round" stroke-linejoin="round" marker-mid="url(#rtMid)" marker-end="url(#rtEnd)"/>' +
-    '<circle cx="' + bx + '" cy="' + by + '" r="' + (r + 6) + '" fill="#B23A2E" fill-opacity=".16" stroke="#FFFDF8" stroke-width="6"/>' +
-    '<circle cx="' + bx + '" cy="' + by + '" r="' + r + '" fill="none" stroke="#B23A2E" stroke-width="4.5"/>' +
-    '<circle cx="' + bx + '" cy="' + by + '" r="6" fill="#B23A2E"/>' +
-    '<circle cx="' + gx + '" cy="' + gy + '" r="10" fill="#1F6F63" stroke="#FFFDF8" stroke-width="3"/>' +
+    '<circle cx="' + bx + '" cy="' + by + '" r="' + (r + 30) + '" fill="#B23A2E" fill-opacity=".10"/>' +
+    '<circle cx="' + bx + '" cy="' + by + '" r="' + (r + 8) + '" fill="#B23A2E" fill-opacity=".16" stroke="#FFFDF8" stroke-width="7"/>' +
+    '<circle cx="' + bx + '" cy="' + by + '" r="' + r + '" fill="none" stroke="#B23A2E" stroke-width="6"/>' +
+    '<circle cx="' + bx + '" cy="' + by + '" r="9" fill="#B23A2E" stroke="#FFFDF8" stroke-width="2.5"/>' +
     '</svg>';
 }
 
@@ -1370,13 +1350,10 @@ function mapBlock(loc, editable){
   if(!b){
     return '<div class="map-wrap"><div class="gc-ph"><b>还没选楼栋</b>点「换楼栋」选一栋，红圈会自动出现。</div></div>';
   }
-  var gName = nearestGate(b), g = GATES[gName];
-  var dist = Math.round(Math.sqrt(Math.pow(b.x - g.x, 2) + Math.pow(b.y - g.y, 2)) * 8 / 5) * 5;
   return '<div class="map-wrap" data-act="zoom-map"><img class="map-img" src="' + MAP_IMG + '" alt="校园地图">' + mapSvg(loc) +
     '<span class="map-hint">点开放大</span></div>' +
-    '<div class="map-tip">从 <b>' + esc(gName) + '</b> 进（' + esc(g.road) + '），' + esc(g.dir) +
-    '，到 <b>' + esc(locationLabel(loc)) + '</b>，约 ' + dist + ' 米。' +
-    '<div class="map-legend"><span><i></i>目的地</span><span style="color:var(--teal)">● 进的校门</span></div></div>';
+    '<div class="map-tip"><span class="map-pin">●</span> 红圈就是 <b>' + esc(locationLabel(loc)) + '</b>' +
+    '。到了楼下，按下面四张照片一层层走。</div>';
 }
 
 function guideCard(loc, step, editable){
@@ -1423,7 +1400,7 @@ function renderGuide(){
   var h = '';
   h += '<p class="eyebrow">' + esc(a.name) + ' · 怎么走</p>';
   h += '<h1>' + esc(locationLabel(loc)) + ' 怎么走</h1>';
-  h += '<p class="lede">五段路。图上有红箭头就跟着箭头，没有就看下面两行字。</p>';
+  h += '<p class="lede">第一张先认楼：红圈就是目的地，点开能放大。后面四张是走到门口的四步。</p>';
   steps.forEach(function(step){ h += guideCard(loc, step, false); });
   h += '<div class="hint-line" style="margin-top:14px"><b>照片是示例。</b>真实指引由老师上传，同一栋楼的多个活动共用一套。</div>';
   h += '<div style="margin-top:16px"><button class="btn" data-act="arrived">我到了，核对最后一步</button></div>';
