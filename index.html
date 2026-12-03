@@ -1016,9 +1016,9 @@ function renderHome(){
 
   var h = '';
   h += '<div class="home-hero">';
-  h += '<p class="eyebrow">演示日期 ' + fmtShort(DEMO_TODAY) + ' · 数据只存本机</p>';
+  h += '<p class="eyebrow">' + fmtShort(DEMO_TODAY) + ' · 演示数据</p>';
   h += '<h1>先把要交的<em>看清楚</em>，再出门。</h1>';
-  h += '<p class="lede">这里有 ' + list.length + ' 个活动要交材料。点进去看清单，传一遍自检，缺什么、去哪补都写清楚。</p>';
+  h += '<p class="lede">' + list.length + ' 个活动要交材料。点进去看清单。</p>';
 
   h += '</div>';
 
@@ -1042,7 +1042,7 @@ function renderHome(){
 
   h += '<div class="section-label">没找到你的活动？</div>' +
        '<div class="card">' +
-         '<div class="tiny muted">活动没被收录时，可以自己生成一张清单——拍一张海报，或者把群里的通知粘进来。</div>' +
+         '<div class="tiny muted">把群里的通知粘进来，或者拍一张海报。</div>' +
          '<div class="row" style="gap:8px;margin-top:12px">' +
            '<button class="btn ghost sm" data-act="fb-paste">粘通知</button>' +
            '<button class="btn ghost sm" data-act="fb-poster">拍海报</button>' +
@@ -1050,10 +1050,10 @@ function renderHome(){
          '<div id="fbBox" style="display:none;margin-top:12px">' +
            '<textarea class="input" id="fbText" rows="5" placeholder="把群里的通知原文粘在这里：&#10;1. 申报书一式 3 份，需盖章&#10;2. 成绩单复印件 1 份"></textarea>' +
            '<button class="btn sm" style="margin-top:9px" data-act="fb-build">生成清单</button>' +
-           '<p class="tiny muted" style="margin:8px 0 0">识别是演示：按「份 / 张 / 一式 / 复印件 / 盖章」切条目，生成后请你核对。</p>' +
+           
          '</div>' +
        '</div>';
-  h += '<p class="disclaimer">演示数据，不含真实个人信息。地点与照片为示例，真实指引由老师填写。<br>清单与预约只存在这台设备的浏览器里。</p>';
+  h += '<p class="disclaimer">演示数据，不含真实个人信息。记录只存本机浏览器。</p>';
   $("#v-home").innerHTML = h;
 }
 RENDERERS.home = renderHome;
@@ -1124,14 +1124,14 @@ function renderAct(){
       '<div class="tiny muted" style="margin-top:6px">' + esc(teacher.hours) + '<br>' + esc(teacher.tel) + '</div></div></div>' +
       '<div class="it-sec" style="margin-top:12px"><div class="it-k">怎么走</div><div class="it-v">' + esc(teacher.route) + '</div></div>' +
       '<div class="it-sec"><div class="it-k">信息采集</div><div class="it-v">' + esc(teacher.collectAt) + ' · ' + esc(teacher.collectBy) +
-      ' <span class="tiny muted">（示例站点）</span></div></div>' +
+      '</div></div>' +
       '</div>';
   }
 
   if(st.submitted){
     h += '<div class="hint-line ok" style="margin-top:16px"><b>这个已经交过了。</b>下次要交时，清单会直接带出来。</div>';
   }else if(miss.length === 0){
-    h += '<div class="hint-line ok" style="margin-top:16px"><b>' + a.items.length + ' 项都齐了。</b>再传一遍自检确认格式，然后去交。</div>';
+    h += '<div class="hint-line ok" style="margin-top:16px"><b>' + a.items.length + ' 项都齐了。</b></div>';
   }else{
     h += '<div class="hint-line" style="margin-top:16px"><b>还缺 ' + miss.length + ' 项。</b>' +
       esc(miss.slice(0, 3).map(function(i){ return i.name; }).join("、")) + (miss.length > 3 ? " 等" : "") +
@@ -1159,7 +1159,7 @@ function renderAudit(){
 
   h += '<p class="eyebrow">' + esc(a.name) + '</p>';
   h += '<h1>把已有的传上来，我先看一眼</h1>';
-  h += '<p class="lede">每项传一个文件（PDF 或照片）。不确定的先跳过，后面还能补。</p>';
+  h += '<p class="lede">每项传一个文件，PDF 或照片都行。不确定的先跳过。</p>';
 
   h += '<div class="card" style="margin-top:16px">';
   a.items.forEach(function(it){
@@ -1249,7 +1249,7 @@ function renderResult(){
   var h = '';
   h += '<p class="eyebrow">' + esc(a.name) + '</p>';
   h += '<h1>' + a.items.length + ' 项里 ' + cnt.ok + ' 项齐了' + (issues ? '，' + issues + ' 项要处理' : '') + '</h1>';
-  h += '<p class="lede">' + (issues ? "「不合格」是传错了，「还缺」是没传也没标记。每行右边可以直接处理。" : "可以出发了。") + '</p>';
+  h += '<p class="lede">' + (issues ? "「不合格」是传错了，「还缺」是没传。每行右边可以直接处理。" : "可以出发了。") + '</p>';
 
   h += '<div class="card" style="margin-top:16px;padding-top:4px;padding-bottom:4px">';
   res.forEach(function(r){
@@ -1302,7 +1302,7 @@ function renderSlots(){
     '<div class="tiny muted" style="margin-top:5px">' + esc(t.room) + ' · ' + esc(t.tel) + '</div></div></div>' +
     '<div class="kv"><div class="kv-r"><div class="kv-k">在岗</div><div class="kv-v">' + esc(t.hours) + '</div></div>' +
     '<div class="kv-r"><div class="kv-k">怎么走</div><div class="kv-v">' + esc(t.route) + '</div></div>' +
-    '<div class="kv-r"><div class="kv-k">采集</div><div class="kv-v tiny muted">' + esc(t.collectAt) + ' · ' + esc(t.collectBy) + '（示例）</div></div></div>' +
+    '<div class="kv-r"><div class="kv-k">采集</div><div class="kv-v tiny muted">' + esc(t.collectAt) + ' · ' + esc(t.collectBy) + '</div></div></div>' +
   '</div>';
 
   h += '<div class="section-label">可约时段 · 30 分钟一档</div><div class="slots">';
@@ -1357,7 +1357,7 @@ function renderConfirm(){
     '</div>' +
   '</div>';
 
-  h += '<div class="hint-line" style="margin-top:14px">名额只锁 10 分钟。到点了还没到，会让给后面的人。</div>';
+  
   h += '<div style="margin-top:16px"><button class="btn" data-act="do-book">确认预约</button>' +
        '<button class="btn quiet" style="margin-top:4px" data-act="go-slots">换个时间</button></div>';
   $("#v-confirm").innerHTML = h;
@@ -1446,7 +1446,7 @@ function renderGuide(){
   h += '<h1>' + esc(locationLabel(loc)) + ' 怎么走</h1>';
   h += '<p class="lede">第一张先认楼：红圈就是目的地，点开能放大。后面五张是走到门口的五步。</p>';
   steps.forEach(function(step){ h += guideCard(loc, step, false); });
-  h += '<div class="hint-line" style="margin-top:14px"><b>照片是现场拍的。</b>同一栋楼、同一间办公室共用一套，改一次全校都更新。</div>';
+  
   h += '<div style="margin-top:16px"><button class="btn" data-act="arrived">我到了，核对最后一步</button></div>';
   $("#v-guide").innerHTML = h;
 }
@@ -1540,7 +1540,7 @@ function showSuccess(){
    ============================================================ */
 function renderAdmin(){
   var h = '';
-  h += '<p class="eyebrow">管理端 · 演示（没有密码，数据在本机）</p>';
+  h += '<p class="eyebrow">管理端 · 演示</p>';
   h += '<h1>老师这边看到什么</h1>';
 
   if(CUR.tab === "guideEdit"){ h += adminGuideEditor(); $("#v-admin").innerHTML = h; return; }
@@ -1552,7 +1552,7 @@ function renderAdmin(){
   '</div>';
 
   if(CUR.tab === "board"){
-    h += '<p class="tiny muted">只显示每个时段约了几个人，不显示学生姓名。</p>';
+    
     allActs().forEach(function(a){
       if(!a.slots || !a.slots.length) return;
       h += '<div class="card" style="margin-top:12px"><div class="row"><b style="font-size:15px">' + esc(a.name) + '</b>' +
@@ -1571,7 +1571,7 @@ function renderAdmin(){
   if(CUR.tab === "acts"){
     h += '<div class="row" style="margin-top:12px;gap:10px;align-items:center">' +
       '<button class="btn sm" style="width:auto;padding:0 18px;flex:none" data-act="ad-new">＋ 新建活动</button>' +
-      '<span class="tiny muted">版本 12-03 18:45</span>' +
+      
     '</div>';
     if(CUR.newAct) h += newActEditor();
     allActs().forEach(function(a){
@@ -1605,7 +1605,7 @@ function renderAdmin(){
   }
 
   h += '<div style="margin-top:18px"><button class="btn ghost" data-act="admin-back">回到展示栏</button></div>';
-  h += '<p class="disclaimer">演示用管理端：改动只保存在这台设备，真正的权限体系与服务器存储不在本期范围。</p>';
+  h += '<p class="disclaimer">演示版管理端，改动只存本机。</p>';
   $("#v-admin").innerHTML = h;
 }
 RENDERERS.admin = renderAdmin;
@@ -1822,11 +1822,11 @@ function adminGuideEditor(){
   var h = '';
   h += '<div class="row" style="margin:10px 0 4px"><button class="au-btn" data-act="guide-back">‹ 返回地点列表</button>' +
     '<span class="spacer"></span><span class="tiny muted">就地编辑</span></div>' +
-    (GUIDE_PRESETS[id] ? '<div class="row" style="margin:6px 0 2px;gap:8px"><button class="au-btn" data-act="guide-preset">重填示例文案</button><span class="tiny muted">示例，按真实情况改</span></div>' : '');
+    (GUIDE_PRESETS[id] ? '<div class="row" style="margin:6px 0 2px;gap:8px"><button class="au-btn" data-act="guide-preset">重填示例文案</button></div>' : '');
   h += '<h2 style="margin-top:8px">' + esc(locationLabel(loc)) + '</h2>';
   h += '<p class="tiny muted">点图换照片，点字直接改。底下的灰字是给老师的拍摄提示，学生端看不到。</p>';
   steps.forEach(function(step){ h += guideCard(loc, step, true); });
-  h += '<div class="hint-line" style="margin-top:14px"><b>存到哪了？</b>改完立即生效，保存在这台设备。演示版不上传服务器。</div>';
+  
   h += '<div style="margin-top:14px"><button class="btn ghost" data-act="guide-back">改完了，回地点列表</button></div>';
   return h;
 }
