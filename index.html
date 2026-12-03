@@ -827,11 +827,11 @@ function locById(act){
 }
 var GUIDE_PRESETS = {
   "09-A-501": {
-    door:{see:"09 号楼 A 座：灰楼，门厅挂着「第九教学楼」的牌子", go:"进门直走，电梯和楼梯都在走廊尽头"},
-    stairs:{see:"5 楼。电梯厅墙上有这一层的房间分布图", go:"坐电梯或走楼梯到 5 楼，出电梯厅"},
-    turn:{see:"出电梯口，正前方是走廊口；左手边是 501–512", go:"往左转，进走廊"},
-    corridor:{see:"走廊左手边是 501 起的房间号，右手边是更大的号", go:"沿走廊直走，一直走到 501"},
-    room:{see:"门牌 501，门上贴着「院团委 · 挑战杯材料收取」", go:"敲门进去，说「挑战杯材料，纸质 4 份，电子在 U 盘里」"}
+    door:{see:"认这个门：09 A 座", go:"进门后找 5 楼的楼梯或电梯", img:"assets/guide/09a501-door.jpg"},
+    stairs:{see:"这个标志性的蓝色牌子，就是楼梯间", go:"进去上到 5 楼", img:"assets/guide/09a501-stairs.jpg"}   ,
+    turn:{see:"出了楼梯口，正前方是走廊口", go:"往左转，第一个门就是", img:"assets/guide/09a501-turn.jpg"},
+    corridor:{see:"沿走廊直走，别拐弯", go:"走到 501 门口", img:"assets/guide/09a501-corridor.jpg"},
+    room:{see:"门牌 501", go:"敲门进去，把材料交给老师", img:"assets/guide/09a501-room.jpg"}
   }
 };
 
@@ -842,7 +842,7 @@ function guideSteps(loc){
     var pre = (loc && loc.id && GUIDE_PRESETS[loc.id] && GUIDE_PRESETS[loc.id][slot]) || {};
     return {
       slot:slot, no:i + 1, title:STEP_TITLE[slot], sub:STEP_SUB[slot],
-      img:saved.img || null,
+      img:saved.img || pre.img || null,
       see:saved.see || pre.see || (defs[slot] ? defs[slot].see : ""),
       go:saved.go || pre.go || (defs[slot] ? defs[slot].go : ""),
       guide:STEP_GUIDE[slot],
@@ -1443,7 +1443,7 @@ function renderGuide(){
   h += '<h1>' + esc(locationLabel(loc)) + ' 怎么走</h1>';
   h += '<p class="lede">第一张先认楼：红圈就是目的地，点开能放大。后面五张是走到门口的五步。</p>';
   steps.forEach(function(step){ h += guideCard(loc, step, false); });
-  h += '<div class="hint-line" style="margin-top:14px"><b>照片是示例。</b>真实指引由老师上传，同一栋楼的多个活动共用一套。</div>';
+  h += '<div class="hint-line" style="margin-top:14px"><b>照片是现场拍的。</b>同一栋楼、同一间办公室共用一套，改一次全校都更新。</div>';
   h += '<div style="margin-top:16px"><button class="btn" data-act="arrived">我到了，核对最后一步</button></div>';
   $("#v-guide").innerHTML = h;
 }
