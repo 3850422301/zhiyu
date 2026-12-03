@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -138,20 +138,13 @@
   .ac-arrow{position:absolute;right:13px;bottom:16px;color:#B9B2A2;font-size:15px}
   .card-sep{height:1px;background:var(--line);margin:12px 0}
 
-  .change-card{
-    background:#FDF3F0;border:1px solid #F0CFC7;border-radius:16px;padding:13px 14px;margin-bottom:12px;
-  }
-  .chg-h{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--red);letter-spacing:.02em}
-  .chg-h i{width:6px;height:6px;border-radius:50%;background:currentColor;font-style:normal}
-  .chg-row{display:flex;gap:10px;margin-top:7px;font-size:13.5px;line-height:1.55}
-  .chg-k{width:20px;color:#A08076;flex:none;font-size:12.5px;padding-top:1px}
+  .act-card.is-change{background:#FDF3F0;border-color:#F0CFC7}
+  .act-card.is-change:active{background:#FBE8E2}
+  .act-card.is-change .ac-desc{color:#9A7E76}
+  .act-card.is-change .chg-row{display:flex;gap:9px;margin-top:5px;font-size:13.5px;line-height:1.5}
+  .chg-k{width:20px;flex:none;color:#A08076;font-size:12.5px;padding-top:2px}
   .chg-old{color:#A08076;text-decoration:line-through;text-decoration-thickness:1px}
   .chg-new{color:var(--red);font-weight:600}
-  .chg-src{margin-top:8px;padding-top:8px;border-top:1px dashed #EBC9C1;font-size:11.5px;color:#9A7E76;line-height:1.6}
-  .chg-name{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed #EBC9C1}
-  .chg-name b{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--ink);line-height:1.35}
-  .chg-name span{margin-left:auto;flex:none;font-size:12.5px;color:var(--red)}
-  .chg-foot{display:flex;justify-content:flex-end;margin-top:10px}
 
   /* ---------- activity detail ---------- */
   .hero-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
@@ -949,14 +942,26 @@ function actCard(a, opts){
 
 function changeCard(a, asDiv){
   var c = a.change;
-  var inner =
-    '<div class="chg-name"><b>' + esc(a.name) + '</b><span>看清单 ›</span></div>' +
-    '<div class="chg-h"><i></i>时间已变更 · ' + esc(c.date) + ' 更新</div>' +
-    '<div class="chg-row"><div class="chg-k">原</div><div class="chg-old">' + esc(c.from) + '</div></div>' +
-    '<div class="chg-row"><div class="chg-k">现</div><div class="chg-new">' + esc(c.to) + '</div></div>' +
-    '<div class="chg-src">来源：' + esc(c.src) + '｜' + esc(c.note || "") + '</div>';
-  if(asDiv) return '<div class="change-card" style="margin-top:12px">' + inner + '</div>';
-  return '<button class="change-card" style="display:block;width:100%;text-align:left" data-act="open-act" data-id="' + a.id + '">' + inner + '</button>';
+  if(asDiv){
+    return '<div class="act-card is-change" style="cursor:default;margin-top:12px">' +
+      '<div class="ac-top"><span class="chip red">时间已变更</span>' +
+        '<span class="ac-right"><span class="ac-org">' + esc(c.date) + ' 更新</span></span></div>' +
+      '<div class="chg-row"><span class="chg-k">原</span><span class="chg-old">' + esc(c.from) + '</span></div>' +
+      '<div class="chg-row"><span class="chg-k">现</span><span class="chg-new">' + esc(c.to) + '</span></div>' +
+      '<div class="ac-desc">来源：' + esc(c.src) + '</div>' +
+    '</div>';
+  }
+  return '<button class="act-card is-change" data-act="open-act" data-id="' + a.id + '">' +
+    '<div class="ac-top">' +
+      '<span class="ac-org">' + esc(a.org) + '</span>' +
+      '<span class="chip red">时间已变更</span>' +
+    '</div>' +
+    '<div class="ac-name">' + esc(a.name) + '</div>' +
+    '<div class="chg-row"><span class="chg-k">原</span><span class="chg-old">' + esc(c.from) + '</span></div>' +
+    '<div class="chg-row"><span class="chg-k">现</span><span class="chg-new">' + esc(c.to) + '</span></div>' +
+    '<div class="ac-desc">' + esc(c.date) + ' 更新 · 来源：' + esc(c.src) + '</div>' +
+    '<span class="ac-arrow">›</span>' +
+  '</button>';
 }
 
 function renderHome(){
