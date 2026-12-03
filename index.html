@@ -827,11 +827,11 @@ function locById(act){
 }
 var GUIDE_PRESETS = {
   "09-A-501": {
-    door:{see:"认这个门：09 A 座", go:"进门后找 5 楼的楼梯或电梯", img:"assets/guide/09a501-door.jpg"},
-    stairs:{see:"这个标志性的蓝色牌子，就是楼梯间", go:"进去上到 5 楼", img:"assets/guide/09a501-stairs.jpg"}   ,
-    turn:{see:"出了楼梯口，正前方是走廊口", go:"往左转，第一个门就是", img:"assets/guide/09a501-turn.jpg"},
-    corridor:{see:"沿走廊直走，别拐弯", go:"走到 501 门口", img:"assets/guide/09a501-corridor.jpg"},
-    room:{see:"门牌 501", go:"敲门进去，把材料交给老师", img:"assets/guide/09a501-room.jpg"}
+    door:{see:"认这个门：09 A 座", go:"进门后找 5 楼的楼梯或电梯", img:"assets/guide/09a501-door.jpg", d:"820x1093"},
+    stairs:{see:"这个标志性的蓝色牌子，就是楼梯间", go:"进去上到 5 楼", img:"assets/guide/09a501-stairs.jpg", d:"820x615"}   ,
+    turn:{see:"出了楼梯口，正前方是走廊口", go:"往左转，第一个门就是", img:"assets/guide/09a501-turn.jpg", d:"620x1333"},
+    corridor:{see:"沿走廊直走，别拐弯", go:"走到 501 门口", img:"assets/guide/09a501-corridor.jpg", d:"820x1093"},
+    room:{see:"门牌 501", go:"敲门进去，把材料交给老师", img:"assets/guide/09a501-room.jpg", d:"820x1093"}
   }
 };
 
@@ -843,6 +843,7 @@ function guideSteps(loc){
     return {
       slot:slot, no:i + 1, title:STEP_TITLE[slot], sub:STEP_SUB[slot],
       img:saved.img || pre.img || null,
+      dim:saved.img ? null : (pre.d || null),
       see:saved.see || pre.see || (defs[slot] ? defs[slot].see : ""),
       go:saved.go || pre.go || (defs[slot] ? defs[slot].go : ""),
       guide:STEP_GUIDE[slot],
@@ -1412,7 +1413,9 @@ function guideCard(loc, step, editable){
   }
 
   if(step.img){
-    h += '<div class="gc-img"><img src="' + step.img + '" alt="' + esc(step.title) + '" loading="lazy" decoding="async" width="900" height="1200"></div>';
+      var wh = step.dim ? step.dim.split("x") : null;
+      h += '<div class="gc-img"><img src="' + step.img + '" alt="' + esc(step.title) + '" loading="lazy" decoding="async"' +
+        (wh ? ' width="' + wh[0] + '" height="' + wh[1] + '"' : "") + '></div>';
   }else{
     h += '<div class="gc-ph"><b>' + (editable ? "点这里放照片" : "照片待采集") + "</b>" +
          (editable ? "" : "先按下面的文字走。") + '</div>';
