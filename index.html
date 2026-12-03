@@ -1537,6 +1537,10 @@ function renderAdmin(){
     '<button class="tab' + (CUR.tab === "board" ? " on" : "") + '" data-act="ad-tab" data-tab="board">时段看板</button>' +
     '<button class="tab' + (CUR.tab === "acts" ? " on" : "") + '" data-act="ad-tab" data-tab="acts">活动内容</button>' +
     '<button class="tab' + (CUR.tab === "guide" ? " on" : "") + '" data-act="ad-tab" data-tab="guide">带路指引</button>' +
+  '</div>' +
+  '<div class="row" style="margin-top:12px;gap:10px;align-items:center">' +
+    '<button class="btn sm" style="width:auto;padding:0 18px;flex:none" data-act="ad-new">＋ 新建活动</button>' +
+    '<span class="tiny muted">版本 12-03 18:40</span>' +
   '</div>';
 
   if(CUR.tab === "board"){
@@ -1557,9 +1561,6 @@ function renderAdmin(){
   }
 
   if(CUR.tab === "acts"){
-    h += '<div style="margin-top:12px">' +
-      '<button class="btn sm" style="width:auto;padding:0 20px" data-act="ad-new">＋ 新建活动</button>' +
-      '<p class="edit-note" style="margin-top:6px">演示版：加了就出现在学生端，置顶、编辑、删除都能改。</p></div>';
     if(CUR.newAct) h += newActEditor();
     allActs().forEach(function(a){
       var pinned = !!S.pins[a.id];
