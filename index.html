@@ -798,9 +798,12 @@ function allActs(){
   });
   return base.concat(S.customs.map(function(c){
     return {
-      id:c.id, name:c.name, org:"（你自己加的）", mode:"none", custom:true,
-      publishAt:c.createdAt ? new Date(c.createdAt).toISOString().slice(0,10) : DEMO_TODAY,
-      dueLabel:"自己填的清单", place:"", items:c.items
+      id:c.id, name:c.name, org:c.org || "（你自己加的）", mode:c.mode || "none", custom:true,
+      publishAt:c.publishAt || DEMO_TODAY, due:c.due || null,
+      dueLabel:c.dueLabel || "", place:c.place || "",
+      locationId:c.locationId || null, pinned:!!c.pinned, change:null,
+      teacher:c.teacher || null, slots:c.slots || [], windows:c.windows || [], win:c.win || "",
+      items:c.items
     };
   }));
 }
@@ -915,7 +918,7 @@ function pinnedList(list){
    ============================================================ */
 var ORDER = ["home","act","audit","result","slots","confirm","guide","arrive","admin"];
 var current = "home", stack = [];
-var CUR = {actId:null, tab:"board", editAct:null, guideLoc:null};
+var CUR = {actId:null, tab:"board", editAct:null, guideLoc:null, newAct:false};
 
 var CHIP = {
   home:"共 5 个活动", act:"材料清单", audit:"一键审核", result:"审核结果",
@@ -1554,6 +1557,10 @@ function renderAdmin(){
   }
 
   if(CUR.tab === "acts"){
+    h += '<div style="margin-top:12px">' +
+      '<button class="btn sm" style="width:auto;padding:0 20px" data-act="ad-new">＋ 新建活动</button>' +
+      '<p class="edit-note" style="margin-top:6px">演示版：加了就出现在学生端，置顶、编辑、删除都能改。</p></div>';
+    if(CUR.newAct) h += newActEditor();
     allActs().forEach(function(a){
       var pinned = !!S.pins[a.id];
       h += '<div class="card" style="margin-top:12px">' +
@@ -1562,6 +1569,7 @@ function renderAdmin(){
         '<div class="row" style="margin-top:10px;gap:10px">' +
           '<button class="au-btn' + (pinned ? ' on' : '') + '" data-act="ad-pin" data-id="' + a.id + '">' + (pinned ? "已置顶" : "置顶") + '</button>' +
           '<button class="au-btn" data-act="ad-edit" data-id="' + a.id + '">编辑内容</button>' +
+          (a.custom ? '<button class="au-btn" data-act="ad-del" data-id="' + a.id + '">删除</button>' : '') +
         '</div>' +
         (CUR.editAct === a.id ? actEditor(a) : '') +
       '</div>';
@@ -1588,6 +1596,87 @@ function renderAdmin(){
   $("#v-admin").innerHTML = h;
 }
 RENDERERS.admin = renderAdmin;
+
+
+function newActEditor(){
+  var opts = Object.keys(LOCATIONS).map(function(k){
+    return '<option value="' + k + '">' + esc(locationLabel(LOCATIONS[k])) + '</option>';
+  }).join("");
+  return '<div class="card" style="margin-top:12px;border-color:var(--teal-soft);background:#FBFDFC">' +
+    '<b style="font-size:15px">新建活动</b>' +
+    '<p class="edit-note" style="margin-top:4px">材料一行一条，写成「材料名|份数」，份数不写默认 1 份。</p>' +
+    '<div class="field" style="margin-top:10px"><label>活动名</label><input class="input" id="adnName" placeholder="例：2026 春季学期评优"></div>' +
+    '<div class="field"><label>主办方</label><input class="input" id="adnOrg" placeholder="例：学生工作处"></div>' +
+    '<div class="field"><label>提交方式</label><select class="input" id="adnMode">' +
+      '<option value="collect">集中收取 · 不用约，到点去排队</option>' +
+      '<option value="teacher">单点提交 · 要见老师（要预约时段）</option></select></div>' +
+    '<div class="row" style="gap:8px">' +
+      '<div class="field" style="flex:1"><label>发布时间</label><input class="input" id="adnPub" value="' + DEMO_TODAY + '"></div>' +
+      '<div class="field" style="flex:1"><label>截止或收取</label><input class="input" id="adnDue" placeholder="例：本周五 17:00 截止"></div>' +
+    '</div>' +
+    '<div class="field"><label>地点文字</label><input class="input" id="adnPlace" placeholder="例：09 号楼 A 座 501"></div>' +
+    '<div class="field"><label>带路指引用哪个地点</label><select class="input" id="adnLoc">' +
+      '<option value="">不指定（不做带路指引）</option>' + opts + '</select></div>' +
+    '<div class="field"><label>材料清单</label><textarea class="input" id="adnItems" rows="4" placeholder="评优申请表|1 份&#10;成绩单复印件|1 份"></textarea></div>' +
+    '<div class="ad-sec"><b>要见老师时（选「单点提交」才生效）</b>' +
+      '<div class="row" style="gap:8px">' +
+        '<div class="field" style="flex:1"><label>老师</label><input class="input" id="adnTName"></div>' +
+        '<div class="field" style="flex:1"><label>房间</label><input class="input" id="adnTRoom"></div>' +
+      '</div>' +
+      '<div class="row" style="gap:8px">' +
+        '<div class="field" style="flex:1"><label>电话</label><input class="input" id="adnTTel"></div>' +
+        '<div class="field" style="flex:1"><label>在岗时间</label><input class="input" id="adnTHours" placeholder="周一 / 周四 14:00–16:30"></div>' +
+      '</div>' +
+      '<div class="field"><label>可约时段（每行一个）</label><textarea class="input" id="adnSlots" rows="2" placeholder="周四 15:00 – 15:30"></textarea></div>' +
+    '</div>' +
+    '<div class="row" style="gap:8px;margin-top:12px">' +
+      '<button class="btn sm" data-act="ad-save-new">加到展示栏</button>' +
+      '<button class="btn ghost sm" data-act="ad-cancel-new">取消</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function saveNewAct(){
+  function v(id){ var el = $("#" + id); return el ? el.value.trim() : ""; }
+  var name = v("adnName");
+  var raw = v("adnItems");
+  var lines = raw.split("\n").map(function(x){ return x.trim(); }).filter(Boolean);
+  if(!name){ toast("先填个活动名"); return; }
+  if(!lines.length){ toast("至少写一条材料，格式「材料名|份数」"); return; }
+
+  var mode = v("adnMode") || "collect";
+  var teacher = null;
+  if(mode === "teacher"){
+    var tn = v("adnTName"), tr = v("adnTRoom");
+    if(!tn || !tr){ toast("选「要见老师」的话，老师姓名和房间要填"); return; }
+    teacher = {name:tn, title:"材料审核", room:tr, tel:v("adnTTel") || "—",
+      hours:v("adnTHours") || "看通知", route:"按带路指引走", collectAt:"2026-12-02", collectBy:"老师本人"};
+  }
+  var slots = (v("adnSlots") || "").split("\n").map(function(x){ return x.trim(); }).filter(Boolean)
+    .map(function(line, i){
+      var m = line.match(/^(.*?)\s*(\d{1,2}[:：]\d{2}\s*[–\-—~]\s*\d{1,2}[:：]\d{2})$/);
+      return {key:"n" + (i + 1), day:m ? m[1].trim() : line, time:m ? m[2] : "", cap:4, booked:0, past:false};
+    });
+
+  var items = lines.map(function(line, i){
+    var parts = line.split("|");
+    return {id:"ci-" + i, name:(parts[0] || "").trim(), qty:(parts[1] || "1 份").trim(),
+            must:true, point:"还没写要点，点一下就能补。", pit:"", where:"按通知要求准备"};
+  });
+
+  var act = {
+    id:"custom-" + Date.now(), name:name, org:v("adnOrg") || "（你自己加的）", mode:mode,
+    publishAt:v("adnPub") || DEMO_TODAY, dueLabel:v("adnDue") || "", place:v("adnPlace") || "",
+    locationId:v("adnLoc") || null, pinned:false, change:null,
+    teacher:teacher, slots:slots, windows:[], win:"", items:items
+  };
+  S.customs = S.customs || [];
+  S.customs.push(act);
+  save();
+  CUR.newAct = false;
+  renderAdmin();
+  toast("已加到展示栏：" + name);
+}
 
 function actEditor(a){
   var isT = a.mode === "teacher";
@@ -2053,6 +2142,17 @@ document.addEventListener("click", function(e){
       toast(S.pins[id] ? "已置顶" : "取消置顶");
       break;
     case "ad-edit": CUR.editAct = id; renderAdmin(); break;
+  case "ad-new": CUR.newAct = true; CUR.editAct = null; renderAdmin(); break;
+  case "ad-cancel-new": CUR.newAct = false; renderAdmin(); break;
+  case "ad-save-new": saveNewAct(); break;
+  case "ad-del": {
+    var del = actById(id);
+    if(del && confirm("删掉「" + del.name + "」？这条是你自己加的，删了就不在展示栏里了。")){
+      S.customs = (S.customs || []).filter(function(c){ return c.id !== id; });
+      save(); renderAdmin(); toast("已删除");
+    }
+    break;
+  }
     case "ad-cancel": CUR.editAct = null; renderAdmin(); break;
     case "ad-save": saveActEdit(); break;
     case "ad-guide": CUR.guideLoc = el.getAttribute("data-loc"); CUR.tab = "guideEdit"; renderAdmin(); break;
