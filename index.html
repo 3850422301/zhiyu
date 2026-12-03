@@ -1334,11 +1334,28 @@ function mapSvg(loc){
   var topOrBottom = (g.y < 20 || g.y > 80);
   var mx = topOrBottom ? gx : bx;
   var my = topOrBottom ? by : gy;
+  // 终点箭头停在红圈边缘，别戳进圈里
+  var vx = bx - mx, vy = by - my, vl = Math.sqrt(vx * vx + vy * vy) || 1;
+  var r = Math.sqrt(Math.pow(bx - gx, 2) + Math.pow(by - gy, 2)) < 110 ? 17 : 30;
+  var arrow = r < 25 ? 20 : 28;
+  var ex = bx - vx / vl * (r + 9), ey = by - vy / vl * (r + 9);
+  var pts = gx + "," + gy + " " + mx + "," + my + " " + ex + "," + ey;
   return '<svg class="map-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
-    '<polyline points="' + gx + ',' + gy + ' ' + mx + ',' + my + ' ' + bx + ',' + by +
-      '" fill="none" stroke="#B23A2E" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round" opacity=".85"/>' +
-    '<circle cx="' + bx + '" cy="' + by + '" r="26" fill="#B23A2E" fill-opacity=".14" stroke="#B23A2E" stroke-width="4"/>' +
-    '<circle cx="' + gx + '" cy="' + gy + '" r="9" fill="#1F6F63"/>' +
+    '<defs>' +
+      '<marker id="rtMid" viewBox="0 0 12 12" refX="6" refY="6" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto">' +
+        '<path d="M3,1 L10,6 L3,11" fill="none" stroke="#B23A2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</marker>' +
+      '<marker id="rtEnd" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="' + arrow + '" markerHeight="' + arrow + '" orient="auto">' +
+        '<path d="M1,1.2 L11,6 L1,10.8 z" fill="#B23A2E" stroke="#FFFDF8" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '</marker>' +
+    '</defs>' +
+    '<polyline points="' + pts + '" fill="none" stroke="#FFFDF8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>' +
+    '<polyline points="' + pts + '" fill="none" stroke="#B23A2E" stroke-width="7" stroke-dasharray="16 11" ' +
+      'stroke-linecap="round" stroke-linejoin="round" marker-mid="url(#rtMid)" marker-end="url(#rtEnd)"/>' +
+    '<circle cx="' + bx + '" cy="' + by + '" r="' + (r + 6) + '" fill="#B23A2E" fill-opacity=".16" stroke="#FFFDF8" stroke-width="6"/>' +
+    '<circle cx="' + bx + '" cy="' + by + '" r="' + r + '" fill="none" stroke="#B23A2E" stroke-width="4.5"/>' +
+    '<circle cx="' + bx + '" cy="' + by + '" r="6" fill="#B23A2E"/>' +
+    '<circle cx="' + gx + '" cy="' + gy + '" r="10" fill="#1F6F63" stroke="#FFFDF8" stroke-width="3"/>' +
     '</svg>';
 }
 
