@@ -248,11 +248,11 @@
   .gc-img img{display:block;width:100%;height:auto}
   .gc-ph{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-    min-height:132px;padding:16px;text-align:center;color:#9A9181;font-size:12px;line-height:1.6;
+    min-height:64px;padding:12px 14px;text-align:center;color:#9A9181;font-size:12px;line-height:1.55;
     background:repeating-linear-gradient(45deg,#F3EEE3 0 8px,#EFE9DC 8px 16px);
     border-bottom:1px solid var(--line);
   }
-  .gc-ph b{display:block;font-size:12.5px;color:#7C7363;font-weight:600}
+  .gc-ph b{font-size:12px;color:#7C7363;font-weight:600;margin-right:2px}
   .gc-note{padding:11px 14px 13px;font-size:13px;line-height:1.62}
   .gc-note .n-k{font-size:11.5px;letter-spacing:.07em;color:var(--teal);margin-bottom:2px}
   .gc-note .n-k + .n-k{margin-top:8px}
@@ -825,15 +825,26 @@ function locById(act){
   }
   return loc;
 }
+var GUIDE_PRESETS = {
+  "09-A-501": {
+    door:{see:"09 号楼 A 座：灰楼，门厅挂着「第九教学楼」的牌子", go:"进门直走，电梯和楼梯都在走廊尽头"},
+    stairs:{see:"5 楼。电梯厅墙上有这一层的房间分布图", go:"坐电梯或走楼梯到 5 楼，出电梯厅"},
+    turn:{see:"出电梯口，正前方是走廊口；左手边是 501–512", go:"往左转，进走廊"},
+    corridor:{see:"走廊左手边是 501 起的房间号，右手边是更大的号", go:"沿走廊直走，一直走到 501"},
+    room:{see:"门牌 501，门上贴着「院团委 · 挑战杯材料收取」", go:"敲门进去，说「挑战杯材料，纸质 4 份，电子在 U 盘里」"}
+  }
+};
+
 function guideSteps(loc){
   var defs = stepDefaults(loc);
   return STEP_SLOTS.map(function(slot, i){
     var saved = (loc && loc.steps && loc.steps[slot]) || {};
+    var pre = (loc && loc.id && GUIDE_PRESETS[loc.id] && GUIDE_PRESETS[loc.id][slot]) || {};
     return {
       slot:slot, no:i + 1, title:STEP_TITLE[slot], sub:STEP_SUB[slot],
       img:saved.img || null,
-      see:saved.see || (defs[slot] ? defs[slot].see : ""),
-      go:saved.go || (defs[slot] ? defs[slot].go : ""),
+      see:saved.see || pre.see || (defs[slot] ? defs[slot].see : ""),
+      go:saved.go || pre.go || (defs[slot] ? defs[slot].go : ""),
       guide:STEP_GUIDE[slot],
       labels:STEP_LABELS[slot] || {see:"看什么", go:"往哪走"}
     };
@@ -1403,8 +1414,8 @@ function guideCard(loc, step, editable){
   if(step.img){
     h += '<div class="gc-img"><img src="' + step.img + '" alt="' + esc(step.title) + '"></div>';
   }else{
-    h += '<div class="gc-ph"><b>' + (editable ? "点这里放照片" : "照片待采集") + '</b>' +
-         (editable ? esc(step.guide) : "这个地点的照片还没拍，先按下面的文字走。") + '</div>';
+    h += '<div class="gc-ph"><b>' + (editable ? "点这里放照片" : "照片待采集") + "</b>" +
+         (editable ? "" : "先按下面的文字走。") + '</div>';
   }
   if(editable) h += '<div class="gc-guide"><i>怎么拍：</i>' + esc(step.guide) + '</div>';
 
@@ -1807,7 +1818,8 @@ function adminGuideEditor(){
   var steps = guideSteps(loc);
   var h = '';
   h += '<div class="row" style="margin:10px 0 4px"><button class="au-btn" data-act="guide-back">‹ 返回地点列表</button>' +
-    '<span class="spacer"></span><span class="tiny muted">就地编辑</span></div>';
+    '<span class="spacer"></span><span class="tiny muted">就地编辑</span></div>' +
+    (GUIDE_PRESETS[id] ? '<div class="row" style="margin:6px 0 2px;gap:8px"><button class="au-btn" data-act="guide-preset">重填示例文案</button><span class="tiny muted">示例，按真实情况改</span></div>' : '');
   h += '<h2 style="margin-top:8px">' + esc(locationLabel(loc)) + '</h2>';
   h += '<p class="tiny muted">点图换照片，点字直接改。底下的灰字是给老师的拍摄提示，学生端看不到。</p>';
   steps.forEach(function(step){ h += guideCard(loc, step, true); });
@@ -2095,6 +2107,16 @@ document.addEventListener("click", function(e){
     case "ad-save": saveActEdit(); break;
     case "ad-guide": CUR.guideLoc = el.getAttribute("data-loc"); CUR.tab = "guideEdit"; renderAdmin(); break;
     case "guide-back": CUR.tab = "guide"; CUR.guideLoc = null; renderAdmin(); break;
+  case "guide-preset": {
+    var lid = CUR.guideLoc;
+    var ent = S.locEdits[lid] || { building:"", block:"", room:"", steps:{} };
+    var keep = ent.steps || {};
+    Object.keys(GUIDE_PRESETS[lid] || {}).forEach(function(k){ if(keep[k]) { delete keep[k].see; delete keep[k].go; } });
+    ent.steps = keep;
+    S.locEdits[lid] = ent;
+    save(); renderAdmin(); toast("已填回示例文案，按真实情况再改");
+    break;
+  }
     case "change-loc": openPicker(); break;
     case "close-pick": hideOverlay("#pickOverlay"); break;
     case "pick-building": pickBuilding(el.getAttribute("data-b")); break;
