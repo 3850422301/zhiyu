@@ -921,7 +921,7 @@ var current = "home", stack = [];
 var CUR = {actId:null, tab:"board", editAct:null, guideLoc:null, newAct:false};
 
 var CHIP = {
-  home:"共 5 个活动", act:"材料清单", audit:"一键审核", result:"审核结果",
+  home:"展示栏", act:"材料清单", audit:"一键审核", result:"审核结果",
   slots:"约老师", confirm:"确认预约", guide:"带我过去", arrive:"到现场", admin:"管理端 · 演示"
 };
 
@@ -942,7 +942,7 @@ function renderAll(){
   var v = $("#v-" + current);
   if(v) v.classList.add("active");
   $("#back").classList.toggle("show", current !== "home");
-  $("#stepChip").textContent = CHIP[current] || "";
+  $("#stepChip").textContent = current === "home" ? ("共 " + allActs().length + " 个活动") : (CHIP[current] || "");
   var fn = RENDERERS[current];
   if(fn) fn();
 }
