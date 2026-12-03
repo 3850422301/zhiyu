@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -331,6 +331,15 @@
   .sw.on{background:var(--teal)}
   .sw.on::after{transform:translateX(17px)}
   .edit-note{margin:10px 0 0;font-size:12px;color:var(--ink-3);line-height:1.65}
+  .ad-sec{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+  .ad-sec b{display:block;font-size:12.5px;color:var(--ink-2);letter-spacing:.02em;margin-bottom:8px}
+  .ad-more{margin-top:6px}
+  .ad-more summary{font-size:11.5px;color:var(--ink-3);cursor:pointer;list-style:none}
+  .ad-more summary::-webkit-details-marker{display:none}
+  .ad-more summary::before{content:"＋ ";color:var(--teal)}
+  .ad-more[open] summary::before{content:"− "}
+  select.input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
+  textarea.input{resize:vertical;line-height:1.6;font-family:inherit}
   .editable{outline:1px dashed transparent;border-radius:6px;padding:1px 2px;cursor:text}
   .editable:hover,.editable:focus{outline-color:#C9BFA9;background:#FFFCF4}
 
@@ -1581,27 +1590,63 @@ function renderAdmin(){
 RENDERERS.admin = renderAdmin;
 
 function actEditor(a){
+  var isT = a.mode === "teacher";
+  var t = a.teacher || {name:"", title:"", room:"", hours:"", tel:"", route:""};
   var items = a.items.map(function(it, i){
-    return '<div class="field" style="margin-top:8px"><label>材料 ' + (i + 1) + '</label>' +
+    return '<div class="field" style="margin-top:10px">' +
+      '<label>材料 ' + (i + 1) + '</label>' +
       '<div class="row" style="gap:6px">' +
         '<input class="input" data-ad-item="' + i + '" data-k="name" value="' + esc(it.name) + '">' +
         '<input class="input" style="width:74px;flex:none" data-ad-item="' + i + '" data-k="qty" value="' + esc(it.qty) + '">' +
-      '</div></div>';
+      '</div>' +
+      '<details class="ad-more"><summary>要点 / 坑 / 去哪补</summary>' +
+        '<input class="input" style="margin-top:6px" placeholder="要点：这份材料必须同时满足什么" data-ad-item="' + i + '" data-k="point" value="' + esc(it.point || "") + '">' +
+        '<input class="input" style="margin-top:6px" placeholder="易踩的坑" data-ad-item="' + i + '" data-k="pit" value="' + esc(it.pit || "") + '">' +
+        '<input class="input" style="margin-top:6px" placeholder="缺了去哪补" data-ad-item="' + i + '" data-k="where" value="' + esc(it.where || "") + '">' +
+      '</details></div>';
   }).join("");
+
   return '<div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)">' +
     '<div class="field"><label>活动名</label><input class="input" id="adName" value="' + esc(a.name) + '"></div>' +
     '<div class="field"><label>主办方</label><input class="input" id="adOrg" value="' + esc(a.org) + '"></div>' +
+    '<div class="field"><label>提交方式</label>' +
+      '<select class="input" id="adMode">' +
+        '<option value="teacher"' + (isT ? " selected" : "") + '>单点提交 · 要见老师（要预约时段）</option>' +
+        '<option value="collect"' + (isT ? "" : " selected") + '>集中收取 · 不用约，到点去排队</option>' +
+      '</select>' +
+      '<p class="edit-note">这一项决定学生端有没有「约老师」。改完保存立刻生效。</p></div>' +
     '<div class="row" style="gap:8px">' +
       '<div class="field" style="flex:1"><label>发布时间</label><input class="input" id="adPub" value="' + esc(a.publishAt) + '"></div>' +
       '<div class="field" style="flex:1"><label>截止或收取</label><input class="input" id="adDue" value="' + esc(a.dueLabel || "") + '"></div>' +
     '</div>' +
     '<div class="field"><label>地点</label><input class="input" id="adPlace" value="' + esc(a.place || "") + '"></div>' +
+
+    '<div class="ad-sec"><b>要见老师时（选「单点提交」才生效）</b>' +
+      '<div class="row" style="gap:8px">' +
+        '<div class="field" style="flex:1"><label>老师</label><input class="input" id="adTName" value="' + esc(t.name || "") + '"></div>' +
+        '<div class="field" style="flex:1"><label>职务</label><input class="input" id="adTTitle" value="' + esc(t.title || "") + '"></div>' +
+      '</div>' +
+      '<div class="row" style="gap:8px">' +
+        '<div class="field" style="flex:1"><label>房间</label><input class="input" id="adTRoom" value="' + esc(t.room || "") + '"></div>' +
+        '<div class="field" style="flex:1"><label>电话</label><input class="input" id="adTTel" value="' + esc(t.tel || "") + '"></div>' +
+      '</div>' +
+      '<div class="field"><label>在岗时间</label><input class="input" id="adTHours" value="' + esc(t.hours || "") + '"></div>' +
+      '<div class="field"><label>怎么走（一句话）</label><input class="input" id="adTRoute" value="' + esc(t.route || "") + '"></div>' +
+      '<div class="field"><label>可约时段（每行一个，如「周四 15:00 – 15:30」）</label>' +
+        '<textarea class="input" id="adSlots" rows="4">' + esc((a.slots || []).map(function(x){ return x.day + " " + x.time; }).join("\n")) + '</textarea></div>' +
+    '</div>' +
+
+    '<div class="ad-sec"><b>集中收取时（选「集中收取」才生效）</b>' +
+      '<div class="field"><label>收取窗口（每行一个，如「12/05 16:00 – 18:00」）</label>' +
+        '<textarea class="input" id="adWins" rows="3">' + esc((a.windows && a.windows.length) ? a.windows.map(function(x){ return x.day + " " + x.time; }).join("\n") : (a.win || "")) + '</textarea></div>' +
+    '</div>' +
+
     items +
-    '<div class="row" style="gap:8px;margin-top:12px">' +
+    '<div class="row" style="gap:8px;margin-top:14px">' +
       '<button class="btn sm" data-act="ad-save">保存</button>' +
       '<button class="btn ghost sm" data-act="ad-cancel">取消</button>' +
     '</div>' +
-    '<p class="edit-note">演示版只开放名称、时间、地点和材料名/份数的编辑；要点、坑、去哪补写在代码里。</p>' +
+    '<p class="edit-note">材料要点的「坑 / 去哪补」在每项下面展开可改。</p>' +
   '</div>';
 }
 
@@ -1610,20 +1655,59 @@ function saveActEdit(){
   if(!id) return;
   var a = actById(id);
   var items = a.items.map(function(it, i){
-    var nameEl = document.querySelector('[data-ad-item="' + i + '"][data-k="name"]');
-    var qtyEl = document.querySelector('[data-ad-item="' + i + '"][data-k="qty"]');
-    return {id:it.id, name:nameEl ? nameEl.value : it.name, qty:qtyEl ? qtyEl.value : it.qty,
-            must:it.must, point:it.point, pit:it.pit, where:it.where};
+    function v(k, dflt){
+      var el = document.querySelector('[data-ad-item="' + i + '"][data-k="' + k + '"]');
+      return el ? el.value : dflt;
+    }
+    return {id:it.id, name:v("name", it.name), qty:v("qty", it.qty), must:it.must,
+            point:v("point", it.point), pit:v("pit", it.pit), where:v("where", it.where)};
   });
+  var mode = ($("#adMode") || {}).value || a.mode;
+  var teacher = a.teacher ? JSON.parse(JSON.stringify(a.teacher)) : {name:"", title:"", room:"", hours:"", tel:"", route:"", collectAt:"", collectBy:""};
+  function iv(sel, cur){ var el = $(sel); return el ? el.value : cur; }
+  teacher.name = iv("#adTName", teacher.name);
+  teacher.title = iv("#adTTitle", teacher.title);
+  teacher.room = iv("#adTRoom", teacher.room);
+  teacher.tel = iv("#adTTel", teacher.tel);
+  teacher.hours = iv("#adTHours", teacher.hours);
+  teacher.route = iv("#adTRoute", teacher.route);
+
+  if(mode === "teacher" && (!(teacher.name || "").trim() || !(teacher.room || "").trim())){
+    toast("选「要见老师」的话，先把老师姓名和房间填上");
+    return;
+  }
+
+  var lines = (iv("#adSlots", "") || "").split("\n").map(function(x){ return x.trim(); }).filter(Boolean);
+  var oldSlots = a.slots || [];
+  var slots = lines.map(function(line, i){
+    var m = line.match(/^(.*?)\s*(\d{1,2}[:：]\d{2}\s*[–\-—~]\s*\d{1,2}[:：]\d{2})$/);
+    var day = m ? m[1].trim() : line;
+    var time = m ? m[2] : "";
+    var prev = oldSlots[i] || oldSlots.filter(function(x){ return x.day === day; })[0] || {};
+    return {key:prev.key || ("s" + (i + 1)), day:day, time:time, cap:prev.cap || 4,
+            booked:typeof prev.booked === "number" ? prev.booked : 0, past:!!prev.past};
+  });
+
+  var wlines = (iv("#adWins", "") || "").split("\n").map(function(x){ return x.trim(); }).filter(Boolean);
+  var oldWins = a.windows || [];
+  var windows = wlines.map(function(line, i){
+    var m = line.match(/^(.*?)\s*(\d{1,2}[:：]\d{2}\s*[–\-—~]\s*\d{1,2}[:：]\d{2})$/);
+    var prev = oldWins[i] || {};
+    return {key:prev.key || ("w" + (i + 1)), day:m ? m[1].trim() : line, time:m ? m[2] : "",
+            meta:prev.meta || ""};
+  });
+
   S.actEdits[id] = {
-    name: $("#adName").value, org: $("#adOrg").value,
+    name: $("#adName").value, org: $("#adOrg").value, mode:mode,
     publishAt: $("#adPub").value, dueLabel: $("#adDue").value,
-    place: $("#adPlace").value, items: items
+    place: $("#adPlace").value, items: items,
+    teacher: mode === "teacher" ? teacher : a.teacher, slots: slots, windows: windows,
+    win: windows.length ? windows.map(function(w){ return w.day + " " + w.time; }).join("；") : ""
   };
   save();
   CUR.editAct = null;
   renderAdmin();
-  toast("已保存，学生端立刻生效");
+  toast(mode === "teacher" ? "已保存：学生端会看到「约老师」" : "已保存：学生端走「不用约，到点去」");
 }
 
 function adminGuideEditor(){
