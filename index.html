@@ -700,6 +700,14 @@ var LOCATIONS = {
 var STEP_SLOTS = ["campus", "door", "stairs", "turn", "corridor", "room"];
 var STEP_TITLE = {campus:"校园总览", door:"到楼", stairs:"上楼", turn:"出楼梯口", corridor:"走廊", room:"门牌"};
 var STEP_SUB = {campus:"红圈是目的地", door:"认这个门", stairs:"上到几层", turn:"先定左右", corridor:"走到底", room:"哪一扇门"};
+var STEP_LABELS = {
+  door:{see:"认哪个门", go:"进门以后"},
+  stairs:{see:"上到几层", go:"怎么上去"},
+  turn:{see:"先看哪", go:"往哪转"},
+  corridor:{see:"朝哪个方向", go:"走到哪"},
+  room:{see:"认哪扇门", go:"到了怎么说"}
+};
+
 var STEP_GUIDE = {
   campus:"选好楼栋，红圈会自动落到那栋楼上。想改就点「换楼栋」。",
   door:"横版照片，能看清门头招牌或楼号；白天拍，别逆光。",
@@ -720,11 +728,16 @@ function floorOf(room){
   var n = parseInt(String(room).charAt(0), 10);
   return isNaN(n) ? 1 : n;
 }
+function buildingLabel(loc){
+  if(!loc) return "";
+  return loc.block ? loc.building + " 号楼 " + loc.block + " 座" : loc.building;
+}
+
 function stepDefaults(loc){
   var where = locationLabel(loc);
   var fl = floorOf(loc.room);
   return {
-    door:{see:"认这个门：" + where, go:"进门后找 " + fl + " 楼的楼梯或电梯"},
+    door:{see:buildingLabel(loc) + " 的门，门口有楼号牌", go:"进门后找 " + fl + " 楼的楼梯或电梯"},
     stairs:{see:"上到 " + fl + " 楼", go:"走楼梯或电梯，到 " + fl + " 楼出电梯厅"},
     turn:{see:"出了楼梯口，正前方是走廊口", go:(loc.turn === "right" ? "往右转" : "往左转") + "，进走廊"},
     corridor:{see:"转过来之后，沿走廊直走", go:"走到 " + loc.room + " 门口"},
@@ -811,7 +824,8 @@ function guideSteps(loc){
       img:saved.img || null,
       see:saved.see || (defs[slot] ? defs[slot].see : ""),
       go:saved.go || (defs[slot] ? defs[slot].go : ""),
-      guide:STEP_GUIDE[slot]
+      guide:STEP_GUIDE[slot],
+      labels:STEP_LABELS[slot] || {see:"看什么", go:"往哪走"}
     };
   });
 }
@@ -1385,9 +1399,9 @@ function guideCard(loc, step, editable){
   if(editable) h += '<div class="gc-guide"><i>怎么拍：</i>' + esc(step.guide) + '</div>';
 
   h += '<div class="gc-note">' +
-    '<div class="n-k">看什么</div><div class="editable" data-edit="see" data-slot="' + step.slot + '"' +
+    '<div class="n-k">' + esc(step.labels.see) + '</div><div class="editable" data-edit="see" data-slot="' + step.slot + '"' +
       (editable ? ' contenteditable="true"' : '') + '>' + esc(step.see) + '</div>' +
-    '<div class="n-k">往哪走</div><div class="editable" data-edit="go" data-slot="' + step.slot + '"' +
+    '<div class="n-k">' + esc(step.labels.go) + '</div><div class="editable" data-edit="go" data-slot="' + step.slot + '"' +
       (editable ? ' contenteditable="true"' : '') + '>' + esc(step.go) + '</div>' +
   '</div>';
   if(editable){
